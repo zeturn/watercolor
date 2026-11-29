@@ -110,11 +110,23 @@ describe('Theme v2 configuration', () => {
   })
 
   it('serializes only validated variables for SSR', () => {
-    const result = serializeThemeConfig(theme)
+    const result = serializeThemeConfig({
+      ...theme,
+      modes: {
+        ...theme.modes,
+        light: { ...theme.modes.light, surface2: '#f5f5f5', fieldFocus: '#d1d1d1', fieldPlaceholder: '#cccccc' },
+      },
+    })
     expect(result.ok).toBe(true)
     if (result.ok) {
       expect(result.css).toContain('--wc-primary-600:#123456')
       expect(result.css).toContain('--wc-theme-dark-canvas:#101010')
+      expect(result.css).toContain('--wc-theme-light-surface2:#f5f5f5')
+      expect(result.css).toContain('--wc-theme-light-field-focus:#d1d1d1')
+      expect(result.warnings).toContainEqual({
+        path: '$.modes.light.fieldPlaceholder',
+        message: 'fieldPlaceholder and fieldFocus have less than 4.5:1 contrast.',
+      })
     }
   })
 })

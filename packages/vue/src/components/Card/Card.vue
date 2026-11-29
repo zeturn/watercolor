@@ -1,6 +1,7 @@
 <template>
   <div
     :class="cardClasses"
+    :data-surface-level="surfaceLevel"
     :role="attrs.onClick ? 'button' : undefined"
     :tabindex="attrs.onClick ? 0 : undefined"
     @keydown="handleKeydown"
@@ -47,6 +48,10 @@ const props = defineProps({
     type: String,
     default: 'minimal',
     validator: (value) => validVariants.includes(value)
+  },
+  surfaceLevel: {
+    type: Number,
+    validator: (value) => Number.isInteger(value) && value >= 1 && value <= 4
   },
   color: {
     type: String,

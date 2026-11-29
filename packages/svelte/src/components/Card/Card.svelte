@@ -2,6 +2,7 @@
   import type { Snippet } from 'svelte'
   let {
     variant = 'minimal',
+    surfaceLevel,
     color = 'default',
     size = 'medium',
     header,
@@ -13,6 +14,7 @@
     ...rest
   }: {
     variant?: 'elevated' | 'outlined' | 'filled' | 'minimal';
+    surfaceLevel?: 1 | 2 | 3 | 4;
     color?: 'default' | 'primary' | 'secondary' | 'success' | 'warning' | 'error' | 'info';
     size?: 'small' | 'medium' | 'large';
     header?: Snippet;
@@ -28,6 +30,7 @@
 <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 <div
   class="wc-card wc-card--{variant} wc-card--{color} wc-card--{size} {className}"
+  data-surface-level={surfaceLevel}
   role={onclick ? 'button' : undefined}
   tabindex={onclick ? 0 : undefined}
   onclick={onclick}
@@ -44,16 +47,16 @@
     display: flex;
     flex-direction: column;
     box-sizing: border-box;
-    background: var(--wc-surface-canvas, #fff);
+    background: var(--wc-card-surface, var(--wc-surface-canvas, #fff));
     color: var(--wc-text-primary, #1a1a1a);
     border: 1px solid var(--wc-border-default, rgba(0, 0, 0, 0.08));
     border-radius: 12px;
     overflow: hidden;
   }
-  .wc-card--minimal { border-color: transparent; background: transparent; }
+  .wc-card--minimal { border-color: transparent; background: var(--wc-card-surface, transparent); }
   .wc-card--outlined { border-color: var(--wc-border-default, rgba(0, 0, 0, 0.12)); }
   .wc-card--elevated { border-color: transparent; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.06); }
-  .wc-card--filled { background: var(--wc-surface-subtle, #f1f3f5); border-color: transparent; }
+  .wc-card--filled { background: var(--wc-card-surface, var(--wc-surface-1, #fafafa)); border-color: transparent; }
   .wc-card--primary { border-color: var(--wc-accent, #3b82f6); }
   .wc-card--secondary { border-color: var(--wc-text-secondary, #6b7280); }
   .wc-card--success { border-color: var(--wc-success-600, #16a34a); }

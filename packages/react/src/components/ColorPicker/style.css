@@ -83,16 +83,20 @@
   padding: 7px 9px;
   border: 0;
   border-radius: var(--wc-state-field-radius);
-  outline: 0;
-  background: var(--wc-surface-subtle);
+  background: var(--wc-field-bg);
+  outline: 1px solid var(--wc-field-border);
+  outline-offset: -1px;
   color: var(--wc-text-primary);
   font: inherit;
   font-size: var(--wc-font-size-sm);
   line-height: 1.4;
 }
 
+.wc-color-picker__hex-input:hover:not(:disabled, :focus) { background: var(--wc-field-hover-bg); }
+
 .wc-color-picker__hex-input:focus {
-  outline: var(--wc-state-focus-width) solid var(--wc-state-focus-ring);
+  background: var(--wc-field-focus-bg);
+  outline: var(--wc-state-focus-width) solid var(--wc-field-focus-ring);
 }
 
 .wc-color-picker__swatches {

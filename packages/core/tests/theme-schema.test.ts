@@ -13,7 +13,14 @@ describe('Theme v2 JSON schema', () => {
         colors: { primary: { 600: '#8b5cf6' } },
         motion: { easing: 'cubic-bezier(.2, 0, 0, 1)' },
       },
-      modes: { light: { canvas: '#ffffff', textPrimary: '#222222', shadowSm: '0 1px 2px rgb(0 0 0 / 0.1)' } },
+      modes: { light: {
+        canvas: '#ffffff',
+        textPrimary: '#222222',
+        shadowSm: '0 1px 2px rgb(0 0 0 / 0.1)',
+        surface4: '#ebebeb',
+        fieldFocus: '#d1d1d1',
+        fieldBorder: '#707070',
+      } },
     }
     expect(validateSchema(theme)).toBe(true)
     expect(validateThemeConfig(theme).ok).toBe(true)

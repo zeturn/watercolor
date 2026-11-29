@@ -10,6 +10,7 @@ export default defineConfig({
   base: '/watercolor/',
   themeConfig: {
     nav: [
+      { text: 'Grayscale', link: '/guide/grayscale' },
       { text: 'Migration to 2.0', link: '/guide/icon-performance' },
       { text: 'Components', link: '/components/' },
       { text: 'Vue Storybook', link: 'https://zeturn.github.io/watercolor/vue/' },

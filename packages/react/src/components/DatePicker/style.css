@@ -8,26 +8,28 @@
   min-height: 40px;
   padding: 8px 12px;
   border-radius: var(--wc-state-field-radius);
-  background: var(--wc-surface-subtle);
+  background: var(--wc-field-bg);
   cursor: pointer;
   font-size: var(--wc-font-size-sm);
   line-height: 1.5;
-  outline: 0 solid transparent;
-  outline-offset: 0;
+  outline: 1px solid var(--wc-field-border);
+  outline-offset: -1px;
   transition:
     background var(--wc-motion-fast) var(--wc-ease-standard),
     color var(--wc-motion-fast) var(--wc-ease-standard),
     outline-color var(--wc-motion-fast) var(--wc-ease-standard);
 }
-.wc-datepicker-wrapper:hover:not(.wc-datepicker-wrapper--disabled) { background: var(--wc-state-hover-bg); }
-.wc-datepicker-wrapper--open,
-.wc-datepicker-wrapper:focus-within { background: var(--wc-surface-subtle); outline: var(--wc-state-focus-width) solid var(--wc-state-focus-ring); }
-.wc-datepicker-wrapper--disabled { background: var(--wc-state-disabled-bg); color: var(--wc-state-disabled-fg); cursor: not-allowed; pointer-events: none; }
 .wc-datepicker-wrapper--sm { min-height: 32px; padding: 5px 10px; font-size: var(--wc-font-size-xs); }
 .wc-datepicker-wrapper--lg { min-height: 48px; padding: 11px 14px; font-size: var(--wc-font-size-md); }
-.wc-datepicker-wrapper--outlined { background: transparent; outline: 1px solid var(--wc-border-default); outline-offset: -1px; }
-.wc-datepicker-wrapper--filled,
-.wc-datepicker-wrapper--default { background: var(--wc-surface-subtle); }
+.wc-datepicker-wrapper--outlined { background: transparent; }
+.wc-datepicker-wrapper:hover:where(:not(:focus-within, .wc-datepicker-wrapper--disabled, .wc-datepicker-wrapper--open)) { background: var(--wc-field-hover-bg); }
+.wc-datepicker-wrapper--open,
+.wc-datepicker-wrapper:focus-within {
+  background: var(--wc-field-focus-bg);
+  outline: var(--wc-state-focus-width) solid var(--wc-field-focus-ring);
+  outline-offset: 0;
+}
+.wc-datepicker-wrapper--disabled { background: var(--wc-field-disabled-bg); color: var(--wc-state-disabled-fg); cursor: not-allowed; pointer-events: none; }
 
 .wc-datepicker-input {
   flex: 1;
@@ -40,7 +42,7 @@
   cursor: inherit;
   font: inherit;
 }
-.wc-datepicker-input::placeholder { color: var(--wc-text-tertiary); }
+.wc-datepicker-input::placeholder { color: var(--wc-field-placeholder); }
 .wc-datepicker-icon { display: grid; width: 18px; height: 18px; flex: 0 0 auto; margin-left: 8px; color: var(--wc-text-tertiary); place-items: center; }
 .wc-datepicker-icon svg { width: 100%; height: 100%; }
 

@@ -1,7 +1,7 @@
 {
   "name": "watercolor-next-ssr-example",
   "private": true,
-  "version": "2.0.0",
+  "version": "2.0.1",
   "type": "module",
   "scripts": {
     "dev": "next dev",
@@ -9,8 +9,8 @@
     "start": "next start"
   },
   "dependencies": {
-    "@zeturn/watercolor-core": "2.0.0",
-    "@zeturn/watercolor-next": "2.0.0",
+    "@zeturn/watercolor-core": "2.0.1",
+    "@zeturn/watercolor-next": "2.0.1",
     "next": "^15.0.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"

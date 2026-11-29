@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.1] - 2026-11-28
+
+### Fixed
+
+- Added four grayscale card levels and separate default, hover, and focus fills for form controls to keep inputs visible on nested cards.
+- Added field boundaries that remain visible in light, dark, and forced colors modes. See [Grayscale surfaces and form fields](docs/guide/grayscale.md).
+
 ## [2.0.0] - 2026-11-16
 
 ### Changed

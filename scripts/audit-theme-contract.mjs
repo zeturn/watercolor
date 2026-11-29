@@ -51,6 +51,7 @@ const controllerSource = read('packages/core/src/theme/controller.ts')
 const configSource = read('packages/core/src/theme/config.ts')
 const policySource = [
   readIfExists('docs/guide/theme-v2-policy.md'),
+  readIfExists('docs/guide/grayscale.md'),
   readIfExists('site/src/data/docs.js'),
   readIfExists('README.md'),
   readIfExists('examples/README.md'),

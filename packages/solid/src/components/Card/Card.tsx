@@ -6,6 +6,7 @@ const Card = ({
   children,
   title = '',
   variant = 'minimal',
+  surfaceLevel,
   color = 'default',
   size = 'medium',
   interactive = false,
@@ -39,6 +40,7 @@ const Card = ({
   return (
     <div
       class={cardClasses}
+      data-surface-level={surfaceLevel}
       style={style}
       onClick={handleClick}
       onKeyDown={handleKeyDown}

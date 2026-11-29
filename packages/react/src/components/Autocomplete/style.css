@@ -20,12 +20,12 @@
   min-height: 40px;
   padding: 8px 12px;
   border-radius: var(--wc-state-field-radius);
-  background: var(--wc-surface-subtle);
+  background: var(--wc-field-bg);
   cursor: text;
   font-size: var(--wc-font-size-sm);
   line-height: 1.5;
-  outline: 0 solid transparent;
-  outline-offset: 0;
+  outline: 1px solid var(--wc-field-border);
+  outline-offset: -1px;
   transition:
     background var(--wc-motion-fast) var(--wc-ease-standard),
     color var(--wc-motion-fast) var(--wc-ease-standard),
@@ -33,14 +33,18 @@
 }
 .wc-autocomplete__container--sm { min-height: 32px; padding: 5px 10px; font-size: var(--wc-font-size-xs); }
 .wc-autocomplete__container--lg { min-height: 48px; padding: 11px 14px; font-size: var(--wc-font-size-md); }
-.wc-autocomplete__container--outlined { background: transparent; outline: 1px solid var(--wc-border-default); outline-offset: -1px; }
-.wc-autocomplete__container--standard { border-radius: 0; background: transparent; box-shadow: inset 0 -1px 0 var(--wc-border-default); }
-.wc-autocomplete__container:hover:not(.wc-autocomplete__container--disabled) { background: var(--wc-state-hover-bg); }
+.wc-autocomplete__container--outlined { background: transparent; }
+.wc-autocomplete__container--standard { border-radius: 0; background: transparent; border-bottom: 1px solid var(--wc-field-border); outline: 0; }
+.wc-autocomplete__container:hover:where(:not(:focus-within, .wc-autocomplete__container--disabled, .wc-autocomplete__container--open)) { background: var(--wc-field-hover-bg); }
 .wc-autocomplete__container--open,
-.wc-autocomplete__container:focus-within { background: var(--wc-surface-subtle); outline: var(--wc-state-focus-width) solid var(--wc-state-focus-ring); }
+.wc-autocomplete__container:focus-within {
+  background: var(--wc-field-focus-bg);
+  outline: var(--wc-state-focus-width) solid var(--wc-field-focus-ring);
+  outline-offset: 0;
+}
 .wc-autocomplete__container--error { outline: 1px solid var(--wc-state-error-ring); }
 .wc-autocomplete__container--error:focus-within { outline: var(--wc-state-focus-width) solid var(--wc-state-error-ring); }
-.wc-autocomplete__container--disabled { background: var(--wc-state-disabled-bg); color: var(--wc-state-disabled-fg); cursor: not-allowed; }
+.wc-autocomplete__container--disabled { background: var(--wc-field-disabled-bg); color: var(--wc-state-disabled-fg); cursor: not-allowed; }
 
 .wc-autocomplete__input {
   flex: 1;
@@ -52,7 +56,7 @@
   color: inherit;
   font: inherit;
 }
-.wc-autocomplete__input::placeholder { color: var(--wc-text-tertiary); }
+.wc-autocomplete__input::placeholder { color: var(--wc-field-placeholder); }
 .wc-autocomplete__input:disabled { cursor: not-allowed; }
 .wc-autocomplete__indicators { display: flex; flex: 0 0 auto; align-items: center; gap: 4px; margin-left: 8px; }
 .wc-autocomplete__clear {

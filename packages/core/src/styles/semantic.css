@@ -2,6 +2,17 @@
 :root {
   --wc-mode-canvas: var(--wc-theme-light-canvas, var(--wc-neutral-0));
   --wc-mode-subtle: var(--wc-theme-light-surface-subtle, var(--wc-neutral-100));
+  --wc-mode-surface-1: var(--wc-theme-light-surface1, var(--wc-theme-light-surface-subtle, var(--wc-gray-2)));
+  --wc-mode-surface-2: var(--wc-theme-light-surface2, var(--wc-gray-4));
+  --wc-mode-surface-3: var(--wc-theme-light-surface3, var(--wc-gray-6));
+  --wc-mode-surface-4: var(--wc-theme-light-surface4, var(--wc-gray-8));
+  --wc-mode-field-bg: var(--wc-theme-light-field-background, var(--wc-gray-12));
+  --wc-mode-field-hover-bg: var(--wc-theme-light-field-hover, var(--wc-gray-14));
+  --wc-mode-field-focus-bg: var(--wc-theme-light-field-focus, var(--wc-gray-18));
+  --wc-mode-field-disabled-bg: var(--wc-theme-light-field-disabled, var(--wc-gray-12));
+  --wc-mode-field-border: var(--wc-theme-light-field-border, var(--wc-neutral-600));
+  --wc-mode-field-focus-ring: var(--wc-theme-light-focus-ring, var(--wc-primary-600));
+  --wc-mode-field-placeholder: var(--wc-theme-light-field-placeholder, var(--wc-neutral-800));
   --wc-mode-raised: var(--wc-theme-light-surface-raised, var(--wc-neutral-0));
   --wc-mode-overlay: var(--wc-theme-light-surface-overlay, var(--wc-neutral-0));
   --wc-mode-hover: var(--wc-theme-light-action-hover, var(--wc-neutral-100));
@@ -33,6 +44,17 @@
   --wc-mode-focus-ring: var(--wc-theme-light-focus-ring, var(--wc-primary-500));
 
   --wc-surface-canvas: var(--wc-mode-canvas);
+  --wc-surface-1: var(--wc-mode-surface-1);
+  --wc-surface-2: var(--wc-mode-surface-2);
+  --wc-surface-3: var(--wc-mode-surface-3);
+  --wc-surface-4: var(--wc-mode-surface-4);
+  --wc-field-bg: var(--wc-mode-field-bg);
+  --wc-field-hover-bg: var(--wc-mode-field-hover-bg);
+  --wc-field-focus-bg: var(--wc-mode-field-focus-bg);
+  --wc-field-disabled-bg: var(--wc-mode-field-disabled-bg);
+  --wc-field-border: var(--wc-mode-field-border);
+  --wc-field-focus-ring: var(--wc-mode-field-focus-ring);
+  --wc-field-placeholder: var(--wc-mode-field-placeholder);
   --wc-surface-subtle: var(--wc-mode-subtle);
   --wc-surface-raised: var(--wc-mode-raised);
   --wc-surface-overlay: var(--wc-mode-overlay);

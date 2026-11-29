@@ -1,6 +1,6 @@
 {
   "name": "@zeturn/watercolor-angular",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Watercolor UI components for Angular (standalone, signals), built on @zeturn/watercolor-core",
   "type": "module",
   "license": "ISC",
@@ -41,7 +41,7 @@
     "@angular/core": ">=20.0.0"
   },
   "dependencies": {
-    "@zeturn/watercolor-core": "2.0.0"
+    "@zeturn/watercolor-core": "2.0.1"
   },
   "devDependencies": {
     "@angular/compiler": "^21.0.0",

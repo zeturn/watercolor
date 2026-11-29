@@ -333,13 +333,11 @@
     gap: 4px;
     padding: 8px 12px;
     border-radius: 8px;
-    border: 1px solid var(--wc-border-default, rgba(0, 0, 0, 0.15));
-    background: var(--wc-surface-canvas, #fff);
-    transition: border-color 0.15s ease;
+    border: 1px solid var(--wc-field-border, #707070);
+    background: var(--wc-field-bg, #e0e0e0);
+    transition: background-color 0.15s ease, border-color 0.15s ease;
   }
-  .wc-autocomplete__container--filled {
-    background: var(--wc-surface-muted, rgba(0, 0, 0, 0.04));
-  }
+  .wc-autocomplete__container--outlined { background: transparent; }
   .wc-autocomplete__container--standard {
     border-width: 0 0 1px;
     border-radius: 0;
@@ -347,17 +345,24 @@
   }
   .wc-autocomplete__container--sm { padding: 5px 10px; }
   .wc-autocomplete__container--lg { padding: 11px 14px; }
+  .wc-autocomplete__container:hover:where(:not(:focus-within, .wc-autocomplete__container--disabled, .wc-autocomplete__container--open)) {
+    background: var(--wc-field-hover-bg, #dbdbdb);
+  }
   .wc-autocomplete__container--open,
-  .wc-autocomplete__container:hover:not(.wc-autocomplete__container--disabled) {
-    border-color: var(--wc-color-primary, #3b82f6);
+  .wc-autocomplete__container:focus-within {
+    background: var(--wc-field-focus-bg, #d1d1d1);
+    outline: 2px solid var(--wc-field-focus-ring, #0b6bdc);
   }
   .wc-autocomplete__container--error {
-    border-color: var(--wc-color-error, #ef4444);
+    border-color: var(--wc-danger, #ef4444);
+    outline-color: var(--wc-danger, #ef4444);
   }
   .wc-autocomplete__container--disabled {
+    background: var(--wc-field-disabled-bg, #e0e0e0);
     opacity: 0.5;
     pointer-events: none;
   }
+  .wc-autocomplete__input::placeholder { color: var(--wc-field-placeholder, #444444); }
   .wc-autocomplete__input {
     flex: 1;
     border: none;

@@ -211,10 +211,15 @@
     padding: 4px 8px;
     font-size: 0.85rem;
     font-family: monospace;
-    border: 1px solid var(--wc-border-default, rgba(0, 0, 0, 0.15));
+    border: 1px solid var(--wc-field-border, #707070);
     border-radius: 6px;
-    background: var(--wc-surface-muted, rgba(0, 0, 0, 0.02));
+    background: var(--wc-field-bg, #e0e0e0);
     color: var(--wc-text-primary, #1a1a1a);
+  }
+  .wc-color-picker__hex-input:hover:not(:disabled, :focus) { background: var(--wc-field-hover-bg, #dbdbdb); }
+  .wc-color-picker__hex-input:focus {
+    background: var(--wc-field-focus-bg, #d1d1d1);
+    outline: 2px solid var(--wc-field-focus-ring, #0b6bdc);
   }
   .wc-color-picker__swatches {
     display: grid;

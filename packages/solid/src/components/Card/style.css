@@ -1,6 +1,6 @@
 /* Cards are quiet by default; containment and emphasis are explicit variants. */
 .wc-card {
-  --wc-card-bg: transparent;
+  --wc-card-bg: var(--wc-card-surface, transparent);
   --wc-card-hover-bg: var(--wc-action-hover);
   --wc-card-active-bg: var(--wc-action-active);
   --wc-card-fg: var(--wc-text-primary);
@@ -21,7 +21,12 @@
     box-shadow var(--wc-motion-normal) var(--wc-ease-standard);
 }
 
-.wc-card--filled { --wc-card-bg: var(--wc-surface-subtle); }
+.wc-card--filled { --wc-card-bg: var(--wc-card-surface, var(--wc-surface-1)); }
+
+.wc-card:where(.wc-card--filled, [data-surface-level]) {
+  --wc-card-hover-bg: color-mix(in srgb, var(--wc-card-bg) 72%, var(--wc-surface-4));
+  --wc-card-active-bg: color-mix(in srgb, var(--wc-card-bg) 44%, var(--wc-surface-4));
+}
 
 .wc-card--outlined {
   outline: 1px solid var(--wc-border-default);
@@ -31,7 +36,7 @@
 .wc-card--minimal { padding: 16px; }
 
 .wc-card--elevated {
-  --wc-card-bg: var(--wc-surface-raised);
+  --wc-card-bg: var(--wc-card-surface, var(--wc-surface-raised));
   box-shadow: var(--wc-shadow-md);
 }
 

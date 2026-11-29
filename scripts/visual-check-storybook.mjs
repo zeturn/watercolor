@@ -23,11 +23,13 @@ const modes = [
   { name: 'rtl-desktop', theme: 'light', resolvedTheme: 'light', width: 1440, height: 1000, direction: 'rtl' },
   { name: 'zoom-200', theme: 'light', resolvedTheme: 'light', width: 720, height: 1000, pageScaleFactor: 2 },
 ]
+const grayscaleInput = '.wc-grayscale-demo .wc-input:not(:disabled)'
 const stories = [
   { id: 'foundations-composition--overview', selector: '.wc-composition-demo' },
   { id: 'foundations-composition--component-boundaries', selector: '.wc-composition-demo' },
   { id: 'foundations-theme-contract--provider-contract', selector: '.wc-theme-contract' },
   { id: 'foundations-theme-contract--custom-theme-v-2', selector: '.wc-theme-contract' },
+  { id: 'foundations-grayscale--nested-form', selector: grayscaleInput, kind: 'grayscale' },
   { id: 'recipes-product-pages--dashboard', selector: '.wc-recipe' },
   { id: 'recipes-product-pages--settings', selector: '.wc-recipe' },
   { id: 'recipes-product-pages--list-detail', selector: '.wc-recipe' },
@@ -124,6 +126,71 @@ async function waitForStory(cdp, selector, label) {
   throw new Error(`Story did not render ${selector} (${label})`)
 }
 
+async function inspectGrayscale(cdp, mode) {
+  const field = `document.querySelector(${JSON.stringify(grayscaleInput)})`
+  const readState = () => evaluate(cdp, `(() => {
+    const input = ${field}
+    const style = getComputedStyle(input)
+    return {
+      bg: style.backgroundColor,
+      edge: style.outlineColor,
+      edgeWidth: parseFloat(style.outlineWidth),
+      placeholder: getComputedStyle(input, '::placeholder').color,
+      focused: document.activeElement === input,
+    }
+  })()`)
+  await evaluate(cdp, `${field}.blur()`)
+  await delay(180)
+  const initial = await readState()
+  const surfaces = await evaluate(cdp, `[...document.querySelectorAll('.wc-grayscale-demo [data-surface-level]')]
+    .map((card) => getComputedStyle(card).backgroundColor)`)
+  const textField = await evaluate(cdp, `getComputedStyle(document.querySelector('.wc-textfield__container')).backgroundColor`)
+  let hovered = null
+  if (mode.width >= 640) {
+    const center = await evaluate(cdp, `(() => {
+      const {left, top, width, height} = ${field}.getBoundingClientRect()
+      return { x: left + width / 2, y: top + height / 2 }
+    })()`)
+    await cdp.send('Input.dispatchMouseEvent', { type: 'mouseMoved', ...center })
+    await delay(180)
+    hovered = await readState()
+  }
+  await evaluate(cdp, `${field}.focus()`)
+  await delay(180)
+  const focused = await readState()
+  return { surfaces, initial, hovered, focused, textField }
+}
+
+function contrastRatio(first, second) {
+  const luminance = (rgb) => rgb.match(/\d+(?:\.\d+)?/g).slice(0, 3).reduce((sum, value, index) => {
+    const channel = Number(value) / 255
+    const linear = channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4
+    return sum + linear * [0.2126, 0.7152, 0.0722][index]
+  }, 0)
+  const [low, high] = [luminance(first), luminance(second)].sort((a, b) => a - b)
+  return (high + 0.05) / (low + 0.05)
+}
+
+function grayscaleFailures({ surfaces, initial, hovered, focused, textField }, mode) {
+  const errors = []
+  const deepest = surfaces[3]
+  if (surfaces.length !== 4) return ['Expected four rendered card levels']
+  if (!focused.focused || focused.edgeWidth < 2) errors.push('Field focus ring is missing')
+  if (initial.edgeWidth < 1 || contrastRatio(initial.edge, deepest) < 3) errors.push('Field boundary is too faint on the deepest card')
+  if (mode === 'forced-colors') return errors
+  const dark = mode.startsWith('dark')
+  const cardStops = dark ? [34, 41, 48, 56] : [250, 245, 240, 235]
+  const fieldStops = dark ? [68, 75, 85] : [224, 219, 209]
+  const gray = (stop) => `rgb(${stop}, ${stop}, ${stop})`
+  if (surfaces.some((value, index) => value !== gray(cardStops[index]))) errors.push(`Unexpected card colors: ${surfaces.join(', ')}`)
+  if (initial.bg !== gray(fieldStops[0]) || textField !== initial.bg) errors.push(`Unexpected default field fills: ${initial.bg} / ${textField}`)
+  if (hovered && hovered.bg !== gray(fieldStops[1])) errors.push(`Unexpected hover fill: ${hovered.bg}`)
+  if (focused.bg !== gray(fieldStops[2])) errors.push(`Unexpected focus fill: ${focused.bg}`)
+  if (contrastRatio(focused.edge, deepest) < 3) errors.push('Focused field boundary is too faint on the deepest card')
+  if (contrastRatio(focused.placeholder, focused.bg) < 4.5) errors.push('Placeholder contrast is too low during focus')
+  return errors
+}
+
 async function capture({ baseUrl, framework, story, mode, debugPort }) {
   const url = `${baseUrl}/iframe.html?id=${story.id}&viewMode=story&globals=theme:${mode.theme}`
   const target = await fetch(`http://127.0.0.1:${debugPort}/json/new?${encodeURIComponent(url)}`, { method: 'PUT' }).then((response) => response.json())
@@ -214,6 +281,7 @@ async function capture({ baseUrl, framework, story, mode, debugPort }) {
   }
 
   const screenshot = await cdp.send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false, fromSurface: true })
+  const grayscale = story.kind === 'grayscale' ? await inspectGrayscale(cdp, mode) : null
   let themeSwitch = null
   if (story.id.startsWith('foundations-theme-contract--')) {
     const readTheme = () => evaluate(cdp, `(() => ({
@@ -242,7 +310,7 @@ async function capture({ baseUrl, framework, story, mode, debugPort }) {
   fs.writeFileSync(path.join(outputDir, filename), Buffer.from(screenshot.data, 'base64'))
   cdp.close()
   await fetch(`http://127.0.0.1:${debugPort}/json/close/${target.id}`)
-  return { framework, story: story.id, storyKind: story.kind || 'reference', mode: mode.name, expectedResolvedTheme: mode.resolvedTheme, ...metrics, hover, themeSwitch, screenshot: filename }
+  return { framework, story: story.id, storyKind: story.kind || 'reference', mode: mode.name, expectedResolvedTheme: mode.resolvedTheme, ...metrics, hover, themeSwitch, grayscale, screenshot: filename }
 }
 
 function defaultComponentStories(framework) {
@@ -290,7 +358,10 @@ try {
   for (const framework of frameworks) {
     console.log(`Checking ${framework.framework} reference stories...`)
     for (const story of stories.filter(includeStory)) {
-      for (const mode of modes) report.push(await capture({ ...framework, story, mode, debugPort }))
+      const storyModes = story.kind === 'grayscale'
+        ? modes.filter(({ name }) => ['light-desktop', 'dark-desktop', 'light-mobile', 'dark-mobile', 'forced-colors'].includes(name))
+        : modes
+      for (const mode of storyModes) report.push(await capture({ ...framework, story, mode, debugPort }))
     }
     const componentStories = defaultComponentStories(framework.framework).filter(includeStory)
     console.log(`Checking ${framework.framework} component defaults (${componentStories.length})...`)
@@ -317,6 +388,7 @@ try {
     if (item.storybookError) errors.push(`Storybook render error: ${item.storybookError}`)
     if (item.storyKind === 'reference' && (!item.primitiveCounts.page || !item.primitiveCounts.stack)) errors.push('missing Page or Stack composition')
     if (item.mode.includes('mobile') && item.splitColumns?.includes(' ')) errors.push(`Split did not collapse: ${item.splitColumns}`)
+    if (item.grayscale) errors.push(...grayscaleFailures(item.grayscale, item.mode))
     if (item.hover) {
       const transparentBefore = item.hover.before === 'transparent' || /rgba\([^)]*,\s*0\)$/.test(item.hover.before)
       if (!transparentBefore || item.hover.after === item.hover.before) errors.push(`hover surface failed: ${JSON.stringify(item.hover)}`)

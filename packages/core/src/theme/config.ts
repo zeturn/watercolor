@@ -8,6 +8,8 @@ const paletteShades = ['0', '50', '100', '200', '300', '400', '500', '600', '700
 const radiusNames = ['none', 'xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', 'full'] as const
 const modeTokenNames = [
   'canvas', 'surfaceSubtle', 'surfaceRaised', 'surfaceOverlay',
+  'surface1', 'surface2', 'surface3', 'surface4',
+  'fieldBackground', 'fieldHover', 'fieldFocus', 'fieldDisabled', 'fieldBorder', 'fieldPlaceholder',
   'actionHover', 'actionActive', 'actionSelected', 'actionSelectedHover', 'actionDisabled',
   'textPrimary', 'textSecondary', 'textTertiary', 'textDisabled', 'textInverse',
   'borderDefault', 'borderStrong', 'borderSubtle',
@@ -249,6 +251,10 @@ export function validateThemeConfig(input: unknown): ThemeValidationResult {
         warnLowContrast(warnings, mode, 'onAccent', values.onAccent, 'accent', values.accent)
         warnLowContrast(warnings, mode, 'danger', values.danger, 'canvas', values.canvas, 3)
         warnLowContrast(warnings, mode, 'focusRing', values.focusRing, 'canvas', values.canvas, 3)
+        for (const background of ['fieldBackground', 'fieldHover', 'fieldFocus'] as const) {
+          warnLowContrast(warnings, mode, 'textPrimary', values.textPrimary, background, values[background])
+          warnLowContrast(warnings, mode, 'fieldPlaceholder', values.fieldPlaceholder, background, values[background])
+        }
       }
     }
   }

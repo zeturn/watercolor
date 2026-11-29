@@ -6,6 +6,7 @@ import { ChangeDetectionStrategy, Component, ViewEncapsulation, input, output } 
   template: `
     <div
       class="wc-card wc-card--{{ variant() }} wc-card--{{ color() }} wc-card--{{ size() }} {{ className() }}"
+      [attr.data-surface-level]="surfaceLevel()"
       [attr.role]="interactive() ? 'button' : null"
       [attr.tabindex]="interactive() ? 0 : null"
       (click)="handleClick($event)"
@@ -21,11 +22,11 @@ import { ChangeDetectionStrategy, Component, ViewEncapsulation, input, output } 
   `,
   styles: [
     ':host{display:contents}',
-    `.wc-card{display:flex;flex-direction:column;box-sizing:border-box;background:var(--wc-surface-canvas,#fff);color:var(--wc-text-primary,#1a1a1a);border:1px solid var(--wc-border-default,rgba(0,0,0,0.08));border-radius:12px;overflow:hidden}
-.wc-card--minimal{border-color:transparent;background:transparent}
+    `.wc-card{display:flex;flex-direction:column;box-sizing:border-box;background:var(--wc-card-surface,var(--wc-surface-canvas,#fff));color:var(--wc-text-primary,#1a1a1a);border:1px solid var(--wc-border-default,rgba(0,0,0,0.08));border-radius:12px;overflow:hidden}
+.wc-card--minimal{border-color:transparent;background:var(--wc-card-surface,transparent)}
 .wc-card--outlined{border-color:var(--wc-border-default,rgba(0,0,0,0.12))}
 .wc-card--elevated{border-color:transparent;box-shadow:0 2px 4px rgba(0,0,0,0.08),0 4px 12px rgba(0,0,0,0.06)}
-.wc-card--filled{background:var(--wc-surface-subtle,#f1f3f5);border-color:transparent}
+.wc-card--filled{background:var(--wc-card-surface,var(--wc-surface-1,#fafafa));border-color:transparent}
 .wc-card--primary{border-color:var(--wc-accent,#3b82f6)}
 .wc-card--secondary{border-color:var(--wc-text-secondary,#6b7280)}
 .wc-card--success{border-color:var(--wc-success-600,#16a34a)}
@@ -46,6 +47,7 @@ import { ChangeDetectionStrategy, Component, ViewEncapsulation, input, output } 
 })
 export class Card {
   readonly variant = input<'elevated' | 'outlined' | 'filled' | 'minimal'>('minimal')
+  readonly surfaceLevel = input<1 | 2 | 3 | 4>()
   readonly color = input<'default' | 'primary' | 'secondary' | 'success' | 'warning' | 'error' | 'info'>('default')
   readonly size = input<'small' | 'medium' | 'large'>('medium')
   readonly title = input('')

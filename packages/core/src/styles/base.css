@@ -29,6 +29,17 @@ code, pre { font-family: var(--wc-font-mono); }
 .wc-text-semantic-brand { color: var(--wc-text-brand); }
 .wc-bg-semantic-canvas { background: var(--wc-surface-canvas); }
 .wc-bg-semantic-surface { background: var(--wc-surface-subtle); }
+.wc-surface-1 { background: var(--wc-surface-1); }
+.wc-surface-2 { background: var(--wc-surface-2); }
+.wc-surface-3 { background: var(--wc-surface-3); }
+.wc-surface-4 { background: var(--wc-surface-4); }
+
+/* Reset the card override so unspecified nested cards use their own variant. */
+.wc-card { --wc-card-surface: initial; }
+.wc-card[data-surface-level='1'] { --wc-card-surface: var(--wc-surface-1); }
+.wc-card[data-surface-level='2'] { --wc-card-surface: var(--wc-surface-2); }
+.wc-card[data-surface-level='3'] { --wc-card-surface: var(--wc-surface-3); }
+.wc-card[data-surface-level='4'] { --wc-card-surface: var(--wc-surface-4); }
 .wc-radius-sm { border-radius: var(--wc-radius-sm); }
 .wc-radius-md { border-radius: var(--wc-radius-md); }
 .wc-radius-lg { border-radius: var(--wc-radius-lg); }
@@ -58,6 +69,17 @@ code, pre { font-family: var(--wc-font-mono); }
     --wc-surface-subtle: Canvas;
     --wc-surface-raised: Canvas;
     --wc-surface-overlay: Canvas;
+    --wc-surface-1: Canvas;
+    --wc-surface-2: Canvas;
+    --wc-surface-3: Canvas;
+    --wc-surface-4: Canvas;
+    --wc-field-bg: Field;
+    --wc-field-hover-bg: Field;
+    --wc-field-focus-bg: Field;
+    --wc-field-disabled-bg: Field;
+    --wc-field-border: FieldText;
+    --wc-field-focus-ring: Highlight;
+    --wc-field-placeholder: FieldText;
     --wc-action-hover: Highlight;
     --wc-action-active: Highlight;
     --wc-action-selected: Highlight;

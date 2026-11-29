@@ -18,6 +18,7 @@ const storyFilter = process.env.STORY_FILTER?.trim()
 const referenceStories = [
   { id: 'foundations-composition--overview', selector: '.wc-composition-demo' },
   { id: 'foundations-theme-contract--provider-contract', selector: '.wc-theme-contract' },
+  { id: 'foundations-grayscale--nested-form', selector: '.wc-grayscale-demo .wc-input' },
   { id: 'recipes-product-pages--dashboard', selector: '.wc-recipe' },
   { id: 'recipes-product-pages--settings', selector: '.wc-recipe' },
 ]
