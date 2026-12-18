@@ -1,6 +1,6 @@
 {
   "name": "@zeturn/watercolor-vue",
-  "version": "2.0.2",
+  "version": "2.0.3",
   "type": "module",
   "license": "ISC",
   "main": "dist/watercolor-vue.es.js",
@@ -39,11 +39,11 @@
     "directory": "packages/vue"
   },
   "peerDependencies": {
-    "@zeturn/watercolor-icons-feather": "2.0.2",
-    "@zeturn/watercolor-icons-heroicons-vue": "2.0.2",
-    "@zeturn/watercolor-icons-lucide-vue": "2.0.2",
-    "@zeturn/watercolor-icons-phosphor-vue": "2.0.2",
-    "@zeturn/watercolor-icons-tabler-vue": "2.0.2",
+    "@zeturn/watercolor-icons-feather": "2.0.3",
+    "@zeturn/watercolor-icons-heroicons-vue": "2.0.3",
+    "@zeturn/watercolor-icons-lucide-vue": "2.0.3",
+    "@zeturn/watercolor-icons-phosphor-vue": "2.0.3",
+    "@zeturn/watercolor-icons-tabler-vue": "2.0.3",
     "vue": "^3.5.0"
   },
   "peerDependenciesMeta": {
@@ -64,7 +64,7 @@
     }
   },
   "dependencies": {
-    "@zeturn/watercolor-core": "2.0.2"
+    "@zeturn/watercolor-core": "2.0.3"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^6.0.8",

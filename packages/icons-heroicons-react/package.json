@@ -1,6 +1,6 @@
 {
   "name": "@zeturn/watercolor-icons-heroicons-react",
-  "version": "2.0.2",
+  "version": "2.0.3",
   "type": "module",
   "main": "dist/watercolor-icons-heroicons-react.es.js",
   "module": "dist/watercolor-icons-heroicons-react.es.js",

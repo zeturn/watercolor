@@ -1,6 +1,6 @@
 {
   "name": "@zeturn/watercolor-svelte",
-  "version": "2.0.2",
+  "version": "2.0.3",
   "description": "Watercolor UI components for Svelte 5, built on @zeturn/watercolor-core",
   "type": "module",
   "license": "ISC",
@@ -41,7 +41,7 @@
     "svelte": "^5.0.0"
   },
   "dependencies": {
-    "@zeturn/watercolor-core": "2.0.2"
+    "@zeturn/watercolor-core": "2.0.3"
   },
   "devDependencies": {
     "@sveltejs/package": "^2.3.7",

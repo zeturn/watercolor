@@ -1,6 +1,6 @@
 {
   "name": "@zeturn/watercolor-next",
-  "version": "2.0.2",
+  "version": "2.0.3",
   "description": "Watercolor UI components for Next.js (App Router / React Server Components), built on @zeturn/watercolor-react",
   "type": "module",
   "license": "ISC",
@@ -49,8 +49,8 @@
     "react-dom": "^18.0.0 || ^19.0.0"
   },
   "dependencies": {
-    "@zeturn/watercolor-core": "2.0.2",
-    "@zeturn/watercolor-react": "2.0.2"
+    "@zeturn/watercolor-core": "2.0.3",
+    "@zeturn/watercolor-react": "2.0.3"
   },
   "devDependencies": {
     "@testing-library/jest-dom": "^6.1.5",

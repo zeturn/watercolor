@@ -9,11 +9,11 @@
   },
   "dependencies": {
     "@vitejs/plugin-react": "^6.0.1",
-    "@zeturn/watercolor-react": "2.0.2",
+    "@zeturn/watercolor-react": "2.0.3",
     "vite": "^8.0.2",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
   "devDependencies": {},
-  "version": "2.0.2"
+  "version": "2.0.3"
 }
