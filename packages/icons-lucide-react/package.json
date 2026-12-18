@@ -1,6 +1,6 @@
 {
   "name": "@zeturn/watercolor-icons-lucide-react",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "type": "module",
   "main": "dist/watercolor-icons-lucide-react.es.js",
   "module": "dist/watercolor-icons-lucide-react.es.js",
