@@ -42,14 +42,17 @@
       
       <!-- Arrow Icon -->
       <div class="wc-select__indicators">
-        <div :class="['wc-select__arrow', { 'wc-select__arrow--open': open }]">
+        <div :class="['wc-select__arrow', { 'wc-select__arrow--open': open }]" aria-hidden="true">
           <svg
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            stroke-width="2"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            focusable="false"
           >
-            <polyline points="6,9 12,15 18,9" />
+            <path d="m6 9 6 6 6-6" />
           </svg>
         </div>
       </div>

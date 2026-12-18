@@ -27,7 +27,11 @@ export interface SelectOption {
           }
         </select>
       }
-      <span class="wc-select__arrow" aria-hidden="true">▾</span>
+      <span class="wc-select__arrow" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </span>
     </div>
   `,
   styles: [
@@ -43,7 +47,8 @@ export interface SelectOption {
 .wc-select--error .wc-select__field{background:var(--wc-state-error-bg,#fee2e2)}
 .wc-select--error .wc-select__field:focus-visible{box-shadow:0 0 0 4px color-mix(in srgb,var(--wc-danger,#ef4444) 38%,transparent)}
 .wc-select__field:disabled{background:var(--wc-field-disabled-bg,#e0e0e0);color:var(--wc-text-disabled,#919191);cursor:not-allowed}
-.wc-select__arrow{position:absolute;right:12px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--wc-text-secondary,#6b7280);font-size:0.75rem}
+.wc-select__arrow{position:absolute;right:12px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--wc-text-secondary,#6b7280);display:block;width:20px;height:20px}
+.wc-select__arrow svg{display:block;width:100%;height:100%}
 @media (forced-colors:active){.wc-select__field:focus-visible{outline:2px solid Highlight;outline-offset:2px;box-shadow:none}}`,
   ],
   encapsulation: ViewEncapsulation.None,
