@@ -9,6 +9,8 @@ export interface FloatingPositionOptions {
   placement?: WatercolorPlacement
   offset?: number
   boundaryPadding?: number
+  matchWidth?: boolean
+  maxHeight?: number
 }
 
 export interface FloatingPosition {
@@ -343,6 +345,25 @@ export const computeFloatingPosition = (
     const opposite = oppositePlacement(placement)
     if (hasRoom(anchorRect, floatingRect, opposite, offset, boundaryPadding, viewportWidth, viewportHeight)) {
       resolvedPlacement = opposite
+    } else {
+      const { side } = parsePlacement(placement)
+      if (side === 'top' || side === 'bottom') {
+        const preferredSpace = side === 'top'
+          ? anchorRect.top - offset - boundaryPadding
+          : viewportHeight - anchorRect.bottom - offset - boundaryPadding
+        const oppositeSpace = side === 'top'
+          ? viewportHeight - anchorRect.bottom - offset - boundaryPadding
+          : anchorRect.top - offset - boundaryPadding
+        if (oppositeSpace > preferredSpace) resolvedPlacement = opposite
+      } else {
+        const preferredSpace = side === 'left'
+          ? anchorRect.left - offset - boundaryPadding
+          : viewportWidth - anchorRect.right - offset - boundaryPadding
+        const oppositeSpace = side === 'left'
+          ? viewportWidth - anchorRect.right - offset - boundaryPadding
+          : anchorRect.left - offset - boundaryPadding
+        if (oppositeSpace > preferredSpace) resolvedPlacement = opposite
+      }
     }
   }
 
@@ -391,6 +412,31 @@ export const applyFloatingPosition = (
   floating: HTMLElement,
   options: FloatingPositionOptions = {}
 ): FloatingPosition => {
+  const boundaryPadding = options.boundaryPadding ?? 8
+  const offset = options.offset ?? 8
+  const viewportWidth = anchor.ownerDocument.defaultView?.innerWidth ?? 0
+  const viewportHeight = anchor.ownerDocument.defaultView?.innerHeight ?? 0
+  const anchorRect = anchor.getBoundingClientRect()
+
+  if (options.matchWidth) {
+    const availableWidth = Math.max(0, viewportWidth - boundaryPadding * 2)
+    floating.style.boxSizing = 'border-box'
+    floating.style.width = `${Math.min(anchorRect.width, availableWidth)}px`
+    floating.style.maxWidth = `${availableWidth}px`
+  }
+
+  if (options.maxHeight !== undefined) {
+    const preliminaryPosition = computeFloatingPosition(anchor, floating, options)
+    const { side } = parsePlacement(preliminaryPosition.placement)
+    const availableHeight = side === 'top'
+      ? anchorRect.top - offset - boundaryPadding
+      : side === 'bottom'
+        ? viewportHeight - anchorRect.bottom - offset - boundaryPadding
+        : viewportHeight - boundaryPadding * 2
+    floating.style.maxHeight = `${Math.max(0, Math.min(options.maxHeight, availableHeight))}px`
+    floating.style.overflowY = 'auto'
+  }
+
   const position = computeFloatingPosition(anchor, floating, options)
   floating.style.position = 'fixed'
   floating.style.top = `${position.top}px`

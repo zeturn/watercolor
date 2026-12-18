@@ -75,6 +75,8 @@ export function useFloatingPosition(opts: {
   placement?: string
   offset?: number
   boundaryPadding?: number
+  matchWidth?: MaybeAccessor<boolean>
+  maxHeight?: MaybeAccessor<number>
 }) {
   const [resolvedPlacement, setResolvedPlacement] = createSignal(opts.placement || 'bottom')
 
@@ -90,6 +92,8 @@ export function useFloatingPosition(opts: {
           placement: opts.placement as any,
           offset: opts.offset,
           boundaryPadding: opts.boundaryPadding,
+          matchWidth: access(opts.matchWidth) ?? false,
+          maxHeight: access(opts.maxHeight),
         })
         setResolvedPlacement(position.placement)
       }
@@ -97,10 +101,19 @@ export function useFloatingPosition(opts: {
       updatePosition()
       window.addEventListener('resize', updatePosition)
       window.addEventListener('scroll', updatePosition, true)
+      const viewport = window.visualViewport
+      viewport?.addEventListener('resize', updatePosition)
+      viewport?.addEventListener('scroll', updatePosition)
+      const resizeObserver = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(updatePosition)
+      resizeObserver?.observe(anchor)
+      resizeObserver?.observe(floating)
 
       onCleanup(() => {
         window.removeEventListener('resize', updatePosition)
         window.removeEventListener('scroll', updatePosition, true)
+        viewport?.removeEventListener('resize', updatePosition)
+        viewport?.removeEventListener('scroll', updatePosition)
+        resizeObserver?.disconnect()
       })
     })
   })

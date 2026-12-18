@@ -1,6 +1,6 @@
 /** Component state contract.
  * These tokens are intentionally semantic, not component-specific. They define
- * how quiet Watercolor components reveal affordance across React and Vue.
+ * how Watercolor controls reveal affordance consistently across frameworks.
  */
 :root {
   --wc-state-default-bg: transparent;
@@ -99,8 +99,8 @@
   border-radius: var(--wc-state-field-radius);
   background: var(--wc-field-bg);
   color: var(--wc-text-primary);
-  outline: 1px solid var(--wc-field-border);
-  outline-offset: -1px;
+  outline: 0;
+  box-shadow: none;
 }
 
 .wc-state-field:hover:not(:focus):where(:not(:disabled, [aria-disabled='true'], [data-disabled='true'])) {
@@ -112,15 +112,16 @@
 .wc-state-field:focus,
 .wc-state-field[data-state='focus'] {
   background: var(--wc-field-focus-bg);
-  outline: var(--wc-state-focus-width) solid var(--wc-field-focus-ring);
-  outline-offset: 0;
+}
+
+.wc-state-field:focus-visible {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--wc-field-focus-ring) 38%, transparent);
 }
 
 .wc-state-field[aria-invalid='true'],
 .wc-state-field[data-invalid='true'],
 .wc-state-field[data-state='error'] {
-  outline: var(--wc-state-focus-width) solid var(--wc-state-error-ring);
-  outline-offset: 0;
+  background: var(--wc-state-error-bg);
 }
 
 .wc-state-field:disabled,
@@ -141,6 +142,14 @@
 .wc-state-empty {
   color: var(--wc-state-empty-fg);
   text-align: center;
+}
+
+@media (forced-colors: active) {
+  .wc-state-field:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+    box-shadow: none;
+  }
 }
 
 @media (pointer: coarse) {

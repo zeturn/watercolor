@@ -60,10 +60,10 @@
     width: 100%;
     box-sizing: border-box;
     background: var(--wc-field-bg, #e0e0e0);
-    border: 1px solid var(--wc-field-border, #707070);
+    border: 0;
     border-radius: 8px;
     color: var(--wc-text-primary, #1a1a1a);
-    transition: background-color 0.15s ease, border-color 0.15s ease;
+    transition: background-color 0.15s ease, box-shadow 0.15s ease;
   }
   .wc-input--sm { min-height: 32px; padding: 0 10px; font-size: 0.8125rem; }
   .wc-input--md { min-height: 40px; padding: 0 12px; font-size: 0.875rem; }
@@ -71,10 +71,11 @@
   .wc-input:hover:not(:focus-within, .wc-input--disabled) { background: var(--wc-field-hover-bg, #dbdbdb); }
   .wc-input:focus-within {
     background: var(--wc-field-focus-bg, #d1d1d1);
-    outline: 2px solid var(--wc-field-focus-ring, #0b6bdc);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--wc-field-focus-ring, #0b6bdc) 38%, transparent);
   }
-  .wc-input--error { border-color: var(--wc-danger, #ef4444); }
-  .wc-input--error:focus-within { outline-color: var(--wc-danger, #ef4444); }
+  .wc-input--error { background: var(--wc-state-error-bg, #fee2e2); }
+  .wc-input--error:focus-within { box-shadow: 0 0 0 4px color-mix(in srgb, var(--wc-danger, #ef4444) 38%, transparent); }
+  @media (forced-colors: active) { .wc-input:focus-within { outline: 2px solid Highlight; outline-offset: 2px; box-shadow: none; } }
   .wc-input--disabled { background: var(--wc-field-disabled-bg, #e0e0e0); color: var(--wc-text-disabled, #919191); cursor: not-allowed; }
   .wc-input__field {
     flex: 1 1 auto;

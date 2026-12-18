@@ -34,8 +34,8 @@
   background: var(--wc-field-bg);
   border: 0;
   border-radius: var(--wc-radius-xl);
-  outline: 1px solid var(--wc-field-border);
-  outline-offset: -1px;
+  outline: 0;
+  box-shadow: none;
   transition:
     background-color var(--wc-motion-fast) var(--wc-ease-standard),
     outline-color var(--wc-motion-fast) var(--wc-ease-standard);
@@ -49,9 +49,7 @@
 
 .wc-textfield__container--standard {
   background: transparent;
-  border-bottom: 1px solid var(--wc-field-border);
   border-radius: 0;
-  outline: 0;
 }
 
 .wc-textfield__container:hover:where(:not(:focus-within, .wc-textfield__container--disabled, .wc-textfield__container--focused)) {
@@ -61,13 +59,7 @@
 .wc-textfield__container:focus-within,
 .wc-textfield__container--focused {
   background: var(--wc-field-focus-bg);
-  outline: var(--wc-state-focus-width) solid var(--wc-field-focus-ring);
-  outline-offset: 0;
-}
-
-.wc-textfield__container--standard:is(:focus-within, .wc-textfield__container--focused) {
-  border-bottom-color: var(--wc-field-focus-ring);
-  outline: 0;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--wc-field-focus-ring) 38%, transparent);
 }
 
 .wc-textfield__container--disabled {
@@ -78,8 +70,12 @@
 
 .wc-textfield__container--error,
 .wc-textfield__container--error:is(:focus-within, .wc-textfield__container--focused) {
-  outline: 2px solid var(--wc-danger);
-  outline-offset: 0;
+  background: var(--wc-danger-subtle);
+  box-shadow: none;
+}
+.wc-textfield__container--error:focus-within,
+.wc-textfield__container--error.wc-textfield__container--focused {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--wc-danger) 38%, transparent);
 }
 
 .wc-textfield__input {
@@ -142,4 +138,12 @@
 
 @media (prefers-reduced-motion: reduce) {
   .wc-textfield__container { transition: none; }
+}
+
+@media (forced-colors: active) {
+  .wc-textfield__container:focus-within {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+    box-shadow: none;
+  }
 }

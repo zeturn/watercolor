@@ -116,14 +116,15 @@ export type AutocompleteOption = string | number | Record<string, unknown>
 .wc-autocomplete__label{display:block;margin-bottom:4px;font-size:0.85rem;font-weight:500;color:var(--wc-text-primary,#1a1a1a)}
 .wc-autocomplete__label--error{color:var(--wc-color-error,#ef4444)}
 .wc-autocomplete__required{color:var(--wc-color-error,#ef4444);margin-left:2px}
-.wc-autocomplete__container{display:flex;align-items:center;gap:4px;padding:8px 12px;border-radius:8px;border:1px solid var(--wc-field-border,#707070);background:var(--wc-field-bg,#e0e0e0);transition:background-color 0.15s ease,border-color 0.15s ease}
+.wc-autocomplete__container{display:flex;align-items:center;gap:4px;padding:8px 12px;border-radius:8px;border:0;background:var(--wc-field-bg,#e0e0e0);transition:background-color 0.15s ease,box-shadow 0.15s ease}
 .wc-autocomplete__container--outlined{background:transparent}
-.wc-autocomplete__container--standard{border-width:0 0 1px;border-radius:0;background:transparent}
+.wc-autocomplete__container--standard{border-radius:0;background:transparent}
 .wc-autocomplete__container--sm{padding:5px 10px}
 .wc-autocomplete__container--lg{padding:11px 14px}
 .wc-autocomplete__container:hover:where(:not(:focus-within,.wc-autocomplete__container--disabled,.wc-autocomplete__container--open)){background:var(--wc-field-hover-bg,#dbdbdb)}
-.wc-autocomplete__container--open,.wc-autocomplete__container:focus-within{background:var(--wc-field-focus-bg,#d1d1d1);outline:2px solid var(--wc-field-focus-ring,#0b6bdc)}
-.wc-autocomplete__container--error{border-color:var(--wc-danger,#ef4444);outline-color:var(--wc-danger,#ef4444)}
+.wc-autocomplete__container--open,.wc-autocomplete__container:focus-within{background:var(--wc-field-focus-bg,#d1d1d1);box-shadow:0 0 0 4px color-mix(in srgb,var(--wc-field-focus-ring,#0b6bdc) 38%,transparent)}
+.wc-autocomplete__container--error{background:var(--wc-state-error-bg,#fee2e2)}
+.wc-autocomplete__container--error:focus-within{box-shadow:0 0 0 4px color-mix(in srgb,var(--wc-danger,#ef4444) 38%,transparent)}
 .wc-autocomplete__container--disabled{background:var(--wc-field-disabled-bg,#e0e0e0);opacity:0.5;pointer-events:none}
 .wc-autocomplete__input::placeholder{color:var(--wc-field-placeholder,#444444)}
 .wc-autocomplete__input{flex:1;border:none;outline:none;background:transparent;font-size:0.9rem;color:var(--wc-text-primary,#1a1a1a);min-width:0}
@@ -141,7 +142,8 @@ export type AutocompleteOption = string | number | Record<string, unknown>
 .wc-autocomplete__option-check{width:16px;height:16px;flex-shrink:0}
 .wc-autocomplete__no-options{padding:12px;font-size:0.85rem;text-align:center;color:var(--wc-text-secondary,#6b7280)}
 .wc-autocomplete__error{margin:4px 0 0;font-size:0.75rem;color:var(--wc-color-error,#ef4444)}
-.wc-autocomplete__helper{margin:4px 0 0;font-size:0.75rem;color:var(--wc-text-secondary,#6b7280)}`,
+.wc-autocomplete__helper{margin:4px 0 0;font-size:0.75rem;color:var(--wc-text-secondary,#6b7280)}
+@media (forced-colors:active){.wc-autocomplete__container:focus-within{outline:2px solid Highlight;outline-offset:2px;box-shadow:none}}`,
   ],
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,

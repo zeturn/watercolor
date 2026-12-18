@@ -91,12 +91,12 @@ interface CalendarDay {
   styles: [
     ':host{display:contents}',
     `.wc-datepicker{position:relative;display:inline-block}
-.wc-datepicker-wrapper{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--wc-field-border,#707070);border-radius:8px;background:var(--wc-field-bg,#e0e0e0);cursor:pointer;transition:background-color 0.15s ease,border-color 0.15s ease}
+.wc-datepicker-wrapper{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:0;border-radius:8px;background:var(--wc-field-bg,#e0e0e0);cursor:pointer;transition:background-color 0.15s ease,box-shadow 0.15s ease}
 .wc-datepicker-wrapper--outlined{background:transparent}
 .wc-datepicker-wrapper--sm{padding:5px 10px}
 .wc-datepicker-wrapper--lg{padding:11px 14px}
 .wc-datepicker-wrapper:hover:where(:not(:focus-within,.wc-datepicker-wrapper--disabled,.wc-datepicker-wrapper--open)){background:var(--wc-field-hover-bg,#dbdbdb)}
-.wc-datepicker-wrapper--open,.wc-datepicker-wrapper:focus-within{background:var(--wc-field-focus-bg,#d1d1d1);outline:2px solid var(--wc-field-focus-ring,#0b6bdc)}
+.wc-datepicker-wrapper--open,.wc-datepicker-wrapper:focus-within{background:var(--wc-field-focus-bg,#d1d1d1);box-shadow:0 0 0 4px color-mix(in srgb,var(--wc-field-focus-ring,#0b6bdc) 38%,transparent)}
 .wc-datepicker-wrapper--disabled{background:var(--wc-field-disabled-bg,#e0e0e0);opacity:0.5;cursor:not-allowed}
 .wc-datepicker-input::placeholder{color:var(--wc-field-placeholder,#444444)}
 .wc-datepicker-input{border:none;outline:none;background:transparent;font-size:0.9rem;width:120px;color:var(--wc-text-primary,#1a1a1a);cursor:inherit}
@@ -119,7 +119,8 @@ interface CalendarDay {
 .wc-datepicker-footer{display:flex;justify-content:space-between;margin-top:8px;padding-top:8px;border-top:1px solid var(--wc-border-default,rgba(0,0,0,0.08))}
 .wc-datepicker-today,.wc-datepicker-clear{background:none;border:none;font-size:0.8rem;cursor:pointer;padding:4px 8px;border-radius:6px;color:var(--wc-color-primary,#3b82f6)}
 .wc-datepicker-clear{color:var(--wc-text-secondary,#6b7280)}
-.wc-datepicker-today:hover,.wc-datepicker-clear:hover{background:var(--wc-surface-hover,rgba(0,0,0,0.06))}`,
+.wc-datepicker-today:hover,.wc-datepicker-clear:hover{background:var(--wc-surface-hover,rgba(0,0,0,0.06))}
+@media (forced-colors:active){.wc-datepicker-wrapper:focus-within{outline:2px solid Highlight;outline-offset:2px;box-shadow:none}}`,
   ],
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,

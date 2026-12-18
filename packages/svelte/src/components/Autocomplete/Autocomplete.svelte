@@ -333,13 +333,13 @@
     gap: 4px;
     padding: 8px 12px;
     border-radius: 8px;
-    border: 1px solid var(--wc-field-border, #707070);
+    border: 0;
     background: var(--wc-field-bg, #e0e0e0);
-    transition: background-color 0.15s ease, border-color 0.15s ease;
+    transition: background-color 0.15s ease, box-shadow 0.15s ease;
   }
   .wc-autocomplete__container--outlined { background: transparent; }
   .wc-autocomplete__container--standard {
-    border-width: 0 0 1px;
+    border: 0;
     border-radius: 0;
     background: transparent;
   }
@@ -351,12 +351,12 @@
   .wc-autocomplete__container--open,
   .wc-autocomplete__container:focus-within {
     background: var(--wc-field-focus-bg, #d1d1d1);
-    outline: 2px solid var(--wc-field-focus-ring, #0b6bdc);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--wc-field-focus-ring, #0b6bdc) 38%, transparent);
   }
   .wc-autocomplete__container--error {
-    border-color: var(--wc-danger, #ef4444);
-    outline-color: var(--wc-danger, #ef4444);
+    background: var(--wc-state-error-bg, #fee2e2);
   }
+  .wc-autocomplete__container--error:focus-within { box-shadow: 0 0 0 4px color-mix(in srgb, var(--wc-danger, #ef4444) 38%, transparent); }
   .wc-autocomplete__container--disabled {
     background: var(--wc-field-disabled-bg, #e0e0e0);
     opacity: 0.5;
@@ -372,6 +372,7 @@
     color: var(--wc-text-primary, #1a1a1a);
     min-width: 0;
   }
+  @media (forced-colors: active) { .wc-autocomplete__container:focus-within { outline: 2px solid Highlight; outline-offset: 2px; box-shadow: none; } }
   .wc-autocomplete__clear {
     display: inline-flex;
     width: 18px;

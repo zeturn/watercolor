@@ -1,7 +1,7 @@
-import { createSignal } from 'solid-js'
+import { createEffect, createSignal } from 'solid-js'
 import { useId } from '../../useId'
 
-import { useOverlayLayer } from '../../interactions'
+import { Portal, useFloatingPosition, useOverlayLayer } from '../../interactions'
 import './style.css'
 
 const Select = ({
@@ -36,8 +36,9 @@ const Select = ({
   const [isOpen, setIsOpen] = createSignal(false)
   const [isFocused, setIsFocused] = createSignal(false)
   const [activeIndex, setActiveIndex] = createSignal(-1)
-  let selectRef = null
-  let optionsRef = null
+  let selectRef: HTMLDivElement | undefined
+  let controlRef: HTMLDivElement | undefined
+  let optionsRef: HTMLDivElement | undefined
 
   const closeDropdown = () => {
     setIsOpen(false)
@@ -56,6 +57,23 @@ const Select = ({
     zIndex: 1000,
   })
 
+  useFloatingPosition({
+    open: isOpen,
+    anchorRef: () => controlRef,
+    floatingRef: () => optionsRef,
+    placement: 'bottom-start',
+    offset: 6,
+    boundaryPadding: 8,
+    matchWidth: true,
+    maxHeight,
+  })
+
+  createEffect(() => {
+    isOpen()
+    activeIndex()
+    optionsRef?.querySelector('[data-active="true"]')?.scrollIntoView?.({ block: 'nearest' })
+  })
+
   const selectedOption = multiple 
     ? options.filter(option => value.includes(option.value))
     : options.find(option => option.value === value)
@@ -68,8 +86,8 @@ const Select = ({
     
     if (error) classes.push('wc-select--error')
     if (disabled) classes.push('wc-select--disabled')
-    if (isOpen) classes.push('wc-select--open')
-    if (isFocused) classes.push('wc-select--focused')
+    if (isOpen()) classes.push('wc-select--open')
+    if (isFocused()) classes.push('wc-select--focused')
     if (fullWidth) classes.push('wc-select--full-width')
     if (multiple) classes.push('wc-select--multiple')
     
@@ -78,10 +96,10 @@ const Select = ({
 
   const handleToggle = () => {
     if (!disabled) {
-      const nextOpen = !isOpen
+      const nextOpen = !isOpen()
       setIsOpen(nextOpen)
       setIsFocused(nextOpen)
-      setActiveIndex(nextOpen ? Math.max(0, options.findIndex(option => !option.disabled)) : -1)
+      setActiveIndex(nextOpen ? options.findIndex(option => !option.disabled) : -1)
     }
   }
 
@@ -133,7 +151,7 @@ const Select = ({
 
     const focusByOffset = (offset) => {
       if (!enabledOptions.length) return
-      const currentEnabledIndex = enabledOptions.findIndex(({ index }) => index === activeIndex)
+      const currentEnabledIndex = enabledOptions.findIndex(({ index }) => index === activeIndex())
       const nextEnabledIndex = currentEnabledIndex < 0
         ? 0
         : (currentEnabledIndex + offset + enabledOptions.length) % enabledOptions.length
@@ -142,14 +160,14 @@ const Select = ({
 
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault()
-      if (isOpen && activeIndex >= 0) {
-        handleOptionClick(options[activeIndex])
+      if (isOpen() && activeIndex() >= 0) {
+        handleOptionClick(options[activeIndex()])
       } else {
         handleToggle()
       }
     } else if (e.key === 'ArrowDown') {
       e.preventDefault()
-      if (!isOpen) {
+      if (!isOpen()) {
         setIsOpen(true)
         setIsFocused(true)
         setActiveIndex(enabledOptions[0]?.index ?? -1)
@@ -158,7 +176,7 @@ const Select = ({
       }
     } else if (e.key === 'ArrowUp') {
       e.preventDefault()
-      if (!isOpen) {
+      if (!isOpen()) {
         setIsOpen(true)
         setIsFocused(true)
         setActiveIndex(enabledOptions[enabledOptions.length - 1]?.index ?? -1)
@@ -172,6 +190,8 @@ const Select = ({
       e.preventDefault()
       setActiveIndex(enabledOptions[enabledOptions.length - 1]?.index ?? -1)
     } else if (e.key === 'Escape') {
+      closeDropdown()
+    } else if (e.key === 'Tab' && isOpen()) {
       closeDropdown()
     }
   }
@@ -201,7 +221,7 @@ const Select = ({
     const classes = ['wc-select__label']
     classes.push(`wc-select__label--${size}`)
     if (error) classes.push('wc-select__label--error')
-    if (isFocused || selectedOption) classes.push('wc-select__label--active')
+    if (isFocused() || selectedOption) classes.push('wc-select__label--active')
     return classes.join(' ')
   }
   const getContainerClasses = () => {
@@ -210,8 +230,8 @@ const Select = ({
     classes.push(`wc-select__container--${size}`)
     if (disabled) classes.push('wc-select__container--disabled')
     if (error) classes.push('wc-select__container--error')
-    if (isFocused) classes.push('wc-select__container--focused')
-    if (isOpen) classes.push('wc-select__container--open')
+    if (isFocused()) classes.push('wc-select__container--focused')
+    if (isOpen()) classes.push('wc-select__container--open')
     return classes.join(' ')
   }
   const getOptionClasses = (option, isSelected) => {
@@ -236,7 +256,7 @@ const Select = ({
           {required && <span class="wc-select__required">*</span>}
         </label>
       )}
-      <div class={getContainerClasses()}>
+      <div class={getContainerClasses()} ref={controlRef}>
         <div
           class="wc-select__control"
           id={selectId}
@@ -250,8 +270,9 @@ const Select = ({
           aria-haspopup="listbox"
           aria-labelledby={label ? `${selectId}-label` : undefined}
           aria-controls={`${selectId}-options`}
-          aria-activedescendant={isOpen && activeIndex >= 0 ? `${selectId}-option-${activeIndex()}` : undefined}
+          aria-activedescendant={isOpen() && activeIndex() >= 0 ? `${selectId}-option-${activeIndex()}` : undefined}
           aria-disabled={disabled}
+          aria-invalid={Boolean(error) || undefined}
           aria-required={required}
         >
           <div class="wc-select__value">
@@ -268,19 +289,23 @@ const Select = ({
                 ×
               </button>
             )}
-            <div class={`wc-select__arrow${isOpen ? ' wc-select__arrow--open' : ''}`}>
+            <div class={`wc-select__arrow${isOpen() ? ' wc-select__arrow--open' : ''}`}>
               ▼
             </div>
           </div>
         </div>
-        {isOpen && (
+      </div>
+      {isOpen() && (
+        <Portal>
           <div
             class="wc-select__dropdown"
             id={`${selectId}-options`}
-            style={{ maxHeight }}
+            role="listbox"
+            aria-multiselectable={multiple || undefined}
+            style={{ 'max-height': `${maxHeight}px` }}
             ref={optionsRef}
           >
-            <div class="wc-select__options" role="listbox">
+            <div class="wc-select__options">
               {options.length === 0 ? (
                 <div class="wc-select__no-options">没有可选项</div>
               ) : (
@@ -296,7 +321,8 @@ const Select = ({
                       onClick={() => handleOptionClick(option)}
                       role="option"
                       aria-selected={isSelected}
-                      data-active={activeIndex === index ? 'true' : undefined}
+                      aria-disabled={option.disabled || undefined}
+                      data-active={activeIndex() === index ? 'true' : undefined}
                     >
                       <span class="wc-select__option-text">
                         {renderOption ? renderOption(option) : (option.label || option.value)}
@@ -312,8 +338,8 @@ const Select = ({
               )}
             </div>
           </div>
-        )}
-      </div>
+        </Portal>
+      )}
       {(error || helperText) && (
         <div>
           {error ? (

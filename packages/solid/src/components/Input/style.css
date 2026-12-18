@@ -39,12 +39,10 @@
   font: inherit;
   line-height: 1.5;
   appearance: none;
-  outline: 1px solid var(--wc-field-border);
-  outline-offset: -1px;
   transition:
     background-color var(--wc-motion-fast) var(--wc-ease-standard),
     color var(--wc-motion-fast) var(--wc-ease-standard),
-    outline-color var(--wc-motion-fast) var(--wc-ease-standard);
+    box-shadow var(--wc-motion-fast) var(--wc-ease-standard);
 }
 
 .wc-input::placeholder { color: var(--wc-field-placeholder); }
@@ -58,7 +56,7 @@
 .wc-input--standard {
   padding-inline: 0;
   background: transparent;
-  border-bottom: 1px solid var(--wc-field-border);
+  border: 0;
   border-radius: 0;
   outline: 0;
 }
@@ -70,19 +68,23 @@
 .wc-input:focus,
 .wc-input--focused {
   background: var(--wc-field-focus-bg);
-  outline: var(--wc-state-focus-width) solid var(--wc-field-focus-ring);
-  outline-offset: 0;
+  outline: 0;
+}
+
+.wc-input:focus-visible {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--wc-field-focus-ring) 38%, transparent);
 }
 
 .wc-input--standard:focus {
-  border-bottom-color: var(--wc-field-focus-ring);
   outline: 0;
 }
 
 .wc-input--error,
-.wc-input--error:focus {
-  outline: 2px solid var(--wc-danger);
-  outline-offset: 0;
+.wc-input--error:focus { background: var(--wc-state-error-bg); }
+.wc-input--error:focus-visible { box-shadow: 0 0 0 4px color-mix(in srgb, var(--wc-danger) 38%, transparent); }
+
+@media (forced-colors: active) {
+  .wc-input:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
 }
 
 .wc-input--disabled,
@@ -194,17 +196,15 @@
   text-align: center;
 }
 
-.wc-input-code__box {
-  outline: 1px solid var(--wc-field-border);
-  outline-offset: -1px;
-}
-
 .wc-input-code__box:hover:not(:disabled, :focus) { background: var(--wc-field-hover-bg); }
 
 .wc-input-code__box:focus {
   background: var(--wc-field-focus-bg);
-  outline: var(--wc-state-focus-width) solid var(--wc-field-focus-ring);
-  outline-offset: 0;
+  outline: 0;
+}
+
+.wc-input-code__box:focus-visible {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--wc-field-focus-ring) 38%, transparent);
 }
 
 .wc-input-code__box:disabled {
@@ -220,4 +220,9 @@
 
 @media (prefers-reduced-motion: reduce) {
   .wc-input { transition: none; }
+}
+
+@media (forced-colors: active) {
+  .wc-input:focus-within,
+  .wc-input-code__box:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; box-shadow: none; }
 }

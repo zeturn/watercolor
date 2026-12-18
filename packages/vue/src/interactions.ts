@@ -78,6 +78,8 @@ export const useFloatingPosition = (options: {
   placement?: Ref<WatercolorPlacement>
   offset?: Ref<number>
   boundaryPadding?: Ref<number>
+  matchWidth?: Ref<boolean>
+  maxHeight?: Ref<number>
 }) => {
   const resolvedPlacement = ref<WatercolorPlacement>(options.placement?.value || 'bottom')
 
@@ -90,6 +92,8 @@ export const useFloatingPosition = (options: {
       placement: options.placement?.value || 'bottom',
       offset: options.offset?.value ?? 8,
       boundaryPadding: options.boundaryPadding?.value ?? 8,
+      matchWidth: options.matchWidth?.value ?? false,
+      maxHeight: options.maxHeight?.value,
     })
     resolvedPlacement.value = position.placement
   }
@@ -100,9 +104,18 @@ export const useFloatingPosition = (options: {
     update()
     window.addEventListener('resize', update)
     window.addEventListener('scroll', update, true)
+    const viewport = window.visualViewport
+    viewport?.addEventListener('resize', update)
+    viewport?.addEventListener('scroll', update)
+    const resizeObserver = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(update)
+    if (options.anchorRef.value) resizeObserver?.observe(options.anchorRef.value)
+    if (options.floatingRef.value) resizeObserver?.observe(options.floatingRef.value)
     onCleanup(() => {
       window.removeEventListener('resize', update)
       window.removeEventListener('scroll', update, true)
+      viewport?.removeEventListener('resize', update)
+      viewport?.removeEventListener('scroll', update)
+      resizeObserver?.disconnect()
     })
   }, { immediate: true, flush: 'post' })
 
@@ -116,6 +129,8 @@ export const useFloatingPosition = (options: {
     options.placement || ref('bottom' as WatercolorPlacement),
     options.offset || ref(8),
     options.boundaryPadding || ref(8),
+    options.matchWidth || ref(false),
+    options.maxHeight || ref(200),
   ], async () => {
     await nextTick()
     update()

@@ -17,11 +17,13 @@
     <div
       :class="selectContainerClasses"
       :id="selectId"
+      ref="controlRef"
       :tabindex="disabled ? -1 : 0"
       role="combobox"
       aria-haspopup="listbox"
       :aria-expanded="open"
       :aria-disabled="disabled"
+      :aria-invalid="!!error || undefined"
       :aria-required="required"
       :aria-labelledby="label ? `${selectId}-label` : undefined"
       :aria-controls="`${selectId}-options`"
@@ -54,46 +56,50 @@
     </div>
     
     <!-- Dropdown -->
-    <div
-      v-if="open"
-      class="wc-select__dropdown"
-      :id="`${selectId}-options`"
-      ref="dropdownRef"
-      role="listbox"
-      :aria-multiselectable="multiple || undefined"
-    >
-      <div class="wc-select__options">
-        <div
-          v-for="(option, index) in options"
-          :key="getOptionValue(option)"
-          :id="`${selectId}-option-${index}`"
-          :class="getOptionClasses(option)"
-          role="option"
-          :aria-selected="isSelected(option)"
-          :data-active="activeIndex === index ? 'true' : undefined"
-          @click="selectOption(option)"
-        >
-          <span class="wc-select__option-text">{{ getOptionLabel(option) }}</span>
-          <svg
-            v-if="isSelected(option)"
-            class="wc-select__option-check"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
+    <Teleport to="body">
+      <div
+        v-if="open"
+        class="wc-select__dropdown"
+        :id="`${selectId}-options`"
+        ref="dropdownRef"
+        role="listbox"
+        :aria-multiselectable="multiple || undefined"
+        :style="{ maxHeight: `${maxHeight}px` }"
+      >
+        <div class="wc-select__options">
+          <div
+            v-for="(option, index) in options"
+            :key="getOptionValue(option)"
+            :id="`${selectId}-option-${index}`"
+            :class="getOptionClasses(option)"
+            role="option"
+            :aria-selected="isSelected(option)"
+            :aria-disabled="option.disabled || undefined"
+            :data-active="activeIndex === index ? 'true' : undefined"
+            @click="selectOption(option)"
           >
-            <polyline points="20,6 9,17 4,12" />
-          </svg>
-        </div>
-        
-        <div
-          v-if="options.length === 0"
-          class="wc-select__no-options"
-        >
-          没有可选项
+            <span class="wc-select__option-text">{{ getOptionLabel(option) }}</span>
+            <svg
+              v-if="isSelected(option)"
+              class="wc-select__option-check"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <polyline points="20,6 9,17 4,12" />
+            </svg>
+          </div>
+
+          <div
+            v-if="options.length === 0"
+            class="wc-select__no-options"
+          >
+            没有可选项
+          </div>
         </div>
       </div>
-    </div>
+    </Teleport>
     
     <!-- Helper Text -->
     <div v-if="error || helperText">
@@ -114,8 +120,8 @@
 </template>
 
 <script setup>
-import { ref, computed, getCurrentInstance } from 'vue'
-import { useOverlayLayer } from '../../interactions'
+import { ref, computed, getCurrentInstance, nextTick, watch } from 'vue'
+import { useFloatingPosition, useOverlayLayer } from '../../interactions'
 import './style.css'
 
 const props = defineProps({
@@ -165,6 +171,10 @@ const props = defineProps({
     type: Boolean,
     default: false
   },
+  maxHeight: {
+    type: Number,
+    default: 200
+  },
   valueKey: {
     type: String,
     default: 'value'
@@ -182,7 +192,24 @@ const selectId = ref(`select-${instance?.uid || Math.random().toString(36).subst
 const open = ref(false)
 const activeIndex = ref(-1)
 const selectRef = ref(null)
+const controlRef = ref(null)
 const dropdownRef = ref(null)
+
+useFloatingPosition({
+  open,
+  anchorRef: controlRef,
+  floatingRef: dropdownRef,
+  placement: ref('bottom-start'),
+  offset: ref(6),
+  boundaryPadding: ref(8),
+  matchWidth: ref(true),
+  maxHeight: computed(() => props.maxHeight)
+})
+
+watch(activeIndex, async () => {
+  await nextTick()
+  dropdownRef.value?.querySelector('[data-active="true"]')?.scrollIntoView?.({ block: 'nearest' })
+})
 
 const labelClasses = computed(() => {
   const classes = ['wc-select__label']
@@ -253,6 +280,9 @@ const getOptionClasses = (option) => {
   if (isSelected(option)) {
     classes.push('wc-select__option--selected')
   }
+  if (option.disabled) {
+    classes.push('wc-select__option--disabled')
+  }
   
   return classes
 }
@@ -317,10 +347,13 @@ const handleKeydown = (event) => {
     activeIndex.value = enabledOptionIndexes.value[enabledOptionIndexes.value.length - 1] ?? -1
   } else if (event.key === 'Escape') {
     closeDropdown()
+  } else if (event.key === 'Tab' && open.value) {
+    closeDropdown()
   }
 }
 
 const selectOption = (option) => {
+  if (option.disabled) return
   const value = getOptionValue(option)
   
   if (props.multiple) {

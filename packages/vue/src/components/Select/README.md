@@ -113,11 +113,14 @@ const options = [
 * Uses CSS variables for theme colors.
 * Automatically adapts to dark mode.
 * Error states are highlighted in red.
+* The trigger has no resting border; keyboard focus is shown with a visible focus halo.
+* The options popup is positioned against the trigger, matches its width, and scrolls within `maxHeight` when space is limited.
 
 ## Notes
 * Use `multiple` prop for multi-select functionality.
 * Options array requires `{value, label}` structure.
 * Custom rendering can be achieved with `renderOption` and `renderValue`.
+* The custom popup follows the WAI-ARIA combobox/listbox interaction pattern, including arrow-key navigation, Enter to select, Escape to close, and Tab to leave the control.
 
 ## Contribution
 Feel free to open issues or PRs to enhance the component.

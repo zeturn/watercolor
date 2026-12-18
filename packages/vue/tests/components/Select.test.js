@@ -1,8 +1,15 @@
-import { describe, it, expect, vi } from 'vitest'
+import { afterEach, describe, it, expect, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import Select from '@/components/Select/Select.vue'
 
 describe('Select Component', () => {
+  afterEach(() => {
+    document.body.querySelectorAll('.wc-select__dropdown').forEach((dropdown) => dropdown.remove())
+  })
+
+  const getPopup = () => document.body.querySelector('.wc-select__dropdown')
+  const getPopupOptions = () => [...document.body.querySelectorAll('.wc-select__option-text')]
+
   const defaultOptions = [
     { value: '1', label: '选项一' },
     { value: '2', label: '选项二' },
@@ -29,8 +36,10 @@ describe('Select Component', () => {
     })
 
     await wrapper.find('.wc-select__container').trigger('click')
-    expect(wrapper.find('.wc-select__dropdown').exists()).toBe(true)
-    expect(wrapper.findAll('.wc-select__option-text')).toHaveLength(3)
+    expect(getPopup()).not.toBeNull()
+    expect(getPopupOptions()).toHaveLength(3)
+    expect(getPopup().parentElement).toBe(document.body)
+    wrapper.unmount()
   })
 
   it('selects option correctly', async () => {
@@ -42,10 +51,11 @@ describe('Select Component', () => {
     })
 
     await wrapper.find('.wc-select__container').trigger('click')
-    await wrapper.findAll('.wc-select__option-text')[0].trigger('click')
+    await getPopupOptions()[0].click()
     
     expect(wrapper.emitted()).toHaveProperty('update:modelValue')
     expect(wrapper.emitted()['update:modelValue'][0]).toEqual(['1'])
+    wrapper.unmount()
   })
 
   it('shows selected value', () => {
@@ -93,7 +103,9 @@ describe('Select Component', () => {
     expect(control.attributes('aria-expanded')).toBe('false')
     await control.trigger('keydown', { key: 'Enter' })
     expect(control.attributes('aria-expanded')).toBe('true')
-    expect(wrapper.find('[role="listbox"]').exists()).toBe(true)
+    expect(getPopup()).not.toBeNull()
+    expect(control.attributes('aria-controls')).toBe(getPopup().id)
+    wrapper.unmount()
   })
 
   it('selects the active option with ArrowDown and Enter', async () => {
@@ -101,12 +113,13 @@ describe('Select Component', () => {
     const control = wrapper.find('.wc-select__container')
 
     await control.trigger('keydown', { key: 'ArrowDown' })
-    expect(wrapper.findAll('[role="option"]')[0].attributes('data-active')).toBe('true')
+    expect(getPopupOptions()[0].parentElement.getAttribute('data-active')).toBe('true')
 
     await control.trigger('keydown', { key: 'ArrowDown' })
     await control.trigger('keydown', { key: 'Enter' })
 
     expect(wrapper.emitted('update:modelValue')[0]).toEqual(['2'])
+    wrapper.unmount()
   })
 
   it('closes on Escape and outside pointer down through the shared layer', async () => {
@@ -137,10 +150,11 @@ describe('Select Component', () => {
     })
 
     await wrapper.find('.wc-select__container').trigger('click')
-    await wrapper.findAll('.wc-select__option-text')[0].trigger('click')
+    await getPopupOptions()[0].click()
     
     expect(wrapper.emitted()).toHaveProperty('update:modelValue')
     expect(wrapper.emitted()['update:modelValue'][0]).toEqual([['1']])
+    wrapper.unmount()
   })
 
   it('shows error state', () => {
@@ -152,6 +166,7 @@ describe('Select Component', () => {
     })
 
     expect(wrapper.find('.wc-select__container').classes()).toContain('wc-select__container--error')
+    expect(wrapper.find('.wc-select__container').attributes('aria-invalid')).toBe('true')
     expect(wrapper.find('.wc-select__error').text()).toBe('这是一个错误')
   })
 
@@ -190,7 +205,8 @@ describe('Select Component', () => {
     await wrapper.vm.$nextTick()
     
     // Select 组件当前不支持搜索功能，测试基础渲染
-    expect(wrapper.find('.wc-select__dropdown').exists()).toBe(true)
+    expect(getPopup()).not.toBeNull()
+    wrapper.unmount()
   })
 
   it('shows no options message when filtered', async () => {
@@ -204,7 +220,8 @@ describe('Select Component', () => {
     await wrapper.find('.wc-select__container').trigger('click')
     await wrapper.vm.$nextTick()
     
-    expect(wrapper.find('.wc-select__no-options').exists()).toBe(true)
+    expect(getPopup()?.querySelector('.wc-select__no-options')).not.toBeNull()
+    wrapper.unmount()
   })
 
   it('displays label correctly', () => {

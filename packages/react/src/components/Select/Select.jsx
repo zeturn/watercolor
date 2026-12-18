@@ -1,5 +1,5 @@
-import React, { useState, useRef, useId } from 'react'
-import { useOverlayLayer } from '../../interactions.jsx'
+import React, { useState, useRef, useId, useEffect } from 'react'
+import { Portal, useFloatingPosition, useOverlayLayer } from '../../interactions.jsx'
 import './style.css'
 
 const Select = ({
@@ -35,6 +35,7 @@ const Select = ({
   const [isFocused, setIsFocused] = useState(false)
   const [activeIndex, setActiveIndex] = useState(-1)
   const selectRef = useRef(null)
+  const controlRef = useRef(null)
   const optionsRef = useRef(null)
 
   const closeDropdown = () => {
@@ -53,6 +54,21 @@ const Select = ({
     onPointerDownOutside: closeDropdown,
     zIndex: 1000,
   })
+
+  useFloatingPosition({
+    open: isOpen,
+    anchorRef: controlRef,
+    floatingRef: optionsRef,
+    placement: 'bottom-start',
+    offset: 6,
+    boundaryPadding: 8,
+    matchWidth: true,
+    maxHeight,
+  })
+
+  useEffect(() => {
+    optionsRef.current?.querySelector('[data-active="true"]')?.scrollIntoView?.({ block: 'nearest' })
+  }, [isOpen, activeIndex])
 
   const selectedOption = multiple 
     ? options.filter(option => value.includes(option.value))
@@ -79,7 +95,7 @@ const Select = ({
       const nextOpen = !isOpen
       setIsOpen(nextOpen)
       setIsFocused(nextOpen)
-      setActiveIndex(nextOpen ? Math.max(0, options.findIndex(option => !option.disabled)) : -1)
+      setActiveIndex(nextOpen ? options.findIndex(option => !option.disabled) : -1)
     }
   }
 
@@ -171,6 +187,8 @@ const Select = ({
       setActiveIndex(enabledOptions[enabledOptions.length - 1]?.index ?? -1)
     } else if (e.key === 'Escape') {
       closeDropdown()
+    } else if (e.key === 'Tab' && isOpen) {
+      closeDropdown()
     }
   }
 
@@ -234,7 +252,7 @@ const Select = ({
           {required && <span className="wc-select__required">*</span>}
         </label>
       )}
-      <div className={getContainerClasses()}>
+      <div className={getContainerClasses()} ref={controlRef}>
         <div
           className="wc-select__control"
           id={selectId}
@@ -250,6 +268,7 @@ const Select = ({
           aria-controls={`${selectId}-options`}
           aria-activedescendant={isOpen && activeIndex >= 0 ? `${selectId}-option-${activeIndex}` : undefined}
           aria-disabled={disabled}
+          aria-invalid={Boolean(error) || undefined}
           aria-required={required}
         >
           <div className="wc-select__value">
@@ -271,14 +290,18 @@ const Select = ({
             </div>
           </div>
         </div>
-        {isOpen && (
+      </div>
+      {isOpen && (
+        <Portal>
           <div
             className="wc-select__dropdown"
             id={`${selectId}-options`}
+            role="listbox"
+            aria-multiselectable={multiple || undefined}
             style={{ maxHeight }}
             ref={optionsRef}
           >
-            <div className="wc-select__options" role="listbox">
+            <div className="wc-select__options">
               {options.length === 0 ? (
                 <div className="wc-select__no-options">没有可选项</div>
               ) : (
@@ -294,6 +317,7 @@ const Select = ({
                       onClick={() => handleOptionClick(option)}
                       role="option"
                       aria-selected={isSelected}
+                      aria-disabled={option.disabled || undefined}
                       data-active={activeIndex === index ? 'true' : undefined}
                     >
                       <span className="wc-select__option-text">
@@ -310,8 +334,8 @@ const Select = ({
               )}
             </div>
           </div>
-        )}
-      </div>
+        </Portal>
+      )}
       {(error || helperText) && (
         <div>
           {error ? (

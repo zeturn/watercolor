@@ -10,6 +10,7 @@
   --wc-mode-field-hover-bg: var(--wc-theme-light-field-hover, var(--wc-gray-14));
   --wc-mode-field-focus-bg: var(--wc-theme-light-field-focus, var(--wc-gray-18));
   --wc-mode-field-disabled-bg: var(--wc-theme-light-field-disabled, var(--wc-gray-12));
+  /* Kept for theme compatibility; borderless controls consume the fill tokens. */
   --wc-mode-field-border: var(--wc-theme-light-field-border, var(--wc-neutral-600));
   --wc-mode-field-focus-ring: var(--wc-theme-light-focus-ring, var(--wc-primary-600));
   --wc-mode-field-placeholder: var(--wc-theme-light-field-placeholder, var(--wc-neutral-800));

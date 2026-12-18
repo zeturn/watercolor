@@ -33,16 +33,18 @@ export interface SelectOption {
   styles: [
     ':host{display:contents}',
     `.wc-select{position:relative;display:inline-flex;width:100%;box-sizing:border-box}
-.wc-select__field{-webkit-appearance:none;appearance:none;width:100%;border:1px solid var(--wc-field-border,#707070);border-radius:8px;background:var(--wc-field-bg,#e0e0e0);color:var(--wc-text-primary,#1a1a1a);font:inherit;cursor:pointer;box-sizing:border-box}
+.wc-select__field{-webkit-appearance:none;appearance:none;width:100%;border:0;border-radius:8px;background:var(--wc-field-bg,#e0e0e0);color:var(--wc-text-primary,#1a1a1a);font:inherit;cursor:pointer;box-sizing:border-box}
 .wc-select--sm .wc-select__field{min-height:32px;padding:0 28px 0 10px;font-size:0.8125rem}
 .wc-select--md .wc-select__field{min-height:40px;padding:0 30px 0 12px;font-size:0.875rem}
 .wc-select--lg .wc-select__field{min-height:48px;padding:0 32px 0 14px;font-size:1rem}
 .wc-select__field:hover:not(:disabled,:focus){background:var(--wc-field-hover-bg,#dbdbdb)}
-.wc-select__field:focus{background:var(--wc-field-focus-bg,#d1d1d1);outline:2px solid var(--wc-field-focus-ring,#0b6bdc)}
-.wc-select--error .wc-select__field{border-color:var(--wc-danger,#ef4444)}
-.wc-select--error .wc-select__field:focus{outline-color:var(--wc-danger,#ef4444)}
+.wc-select__field:focus{background:var(--wc-field-focus-bg,#d1d1d1);outline:0}
+.wc-select__field:focus-visible{box-shadow:0 0 0 4px color-mix(in srgb,var(--wc-field-focus-ring,#0b6bdc) 38%,transparent)}
+.wc-select--error .wc-select__field{background:var(--wc-state-error-bg,#fee2e2)}
+.wc-select--error .wc-select__field:focus-visible{box-shadow:0 0 0 4px color-mix(in srgb,var(--wc-danger,#ef4444) 38%,transparent)}
 .wc-select__field:disabled{background:var(--wc-field-disabled-bg,#e0e0e0);color:var(--wc-text-disabled,#919191);cursor:not-allowed}
-.wc-select__arrow{position:absolute;right:12px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--wc-text-secondary,#6b7280);font-size:0.75rem}`,
+.wc-select__arrow{position:absolute;right:12px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--wc-text-secondary,#6b7280);font-size:0.75rem}
+@media (forced-colors:active){.wc-select__field:focus-visible{outline:2px solid Highlight;outline-offset:2px;box-shadow:none}}`,
   ],
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,

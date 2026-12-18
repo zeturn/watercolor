@@ -24,26 +24,25 @@
   cursor: text;
   font-size: var(--wc-font-size-sm);
   line-height: 1.5;
-  outline: 1px solid var(--wc-field-border);
-  outline-offset: -1px;
   transition:
     background var(--wc-motion-fast) var(--wc-ease-standard),
     color var(--wc-motion-fast) var(--wc-ease-standard),
-    outline-color var(--wc-motion-fast) var(--wc-ease-standard);
+    box-shadow var(--wc-motion-fast) var(--wc-ease-standard);
 }
 .wc-autocomplete__container--sm { min-height: 32px; padding: 5px 10px; font-size: var(--wc-font-size-xs); }
 .wc-autocomplete__container--lg { min-height: 48px; padding: 11px 14px; font-size: var(--wc-font-size-md); }
 .wc-autocomplete__container--outlined { background: transparent; }
-.wc-autocomplete__container--standard { border-radius: 0; background: transparent; border-bottom: 1px solid var(--wc-field-border); outline: 0; }
+.wc-autocomplete__container--standard { border-radius: 0; background: transparent; }
 .wc-autocomplete__container:hover:where(:not(:focus-within, .wc-autocomplete__container--disabled, .wc-autocomplete__container--open)) { background: var(--wc-field-hover-bg); }
 .wc-autocomplete__container--open,
 .wc-autocomplete__container:focus-within {
   background: var(--wc-field-focus-bg);
-  outline: var(--wc-state-focus-width) solid var(--wc-field-focus-ring);
-  outline-offset: 0;
 }
-.wc-autocomplete__container--error { outline: 1px solid var(--wc-state-error-ring); }
-.wc-autocomplete__container--error:focus-within { outline: var(--wc-state-focus-width) solid var(--wc-state-error-ring); }
+.wc-autocomplete__container:focus-within {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--wc-field-focus-ring) 38%, transparent);
+}
+.wc-autocomplete__container--error { background: var(--wc-state-error-bg); }
+.wc-autocomplete__container--error:focus-within { box-shadow: 0 0 0 4px color-mix(in srgb, var(--wc-state-error-ring) 38%, transparent); }
 .wc-autocomplete__container--disabled { background: var(--wc-field-disabled-bg); color: var(--wc-state-disabled-fg); cursor: not-allowed; }
 
 .wc-autocomplete__input {
@@ -58,6 +57,10 @@
 }
 .wc-autocomplete__input::placeholder { color: var(--wc-field-placeholder); }
 .wc-autocomplete__input:disabled { cursor: not-allowed; }
+
+@media (forced-colors: active) {
+  .wc-autocomplete__container:focus-within { outline: 2px solid Highlight; outline-offset: 2px; box-shadow: none; }
+}
 .wc-autocomplete__indicators { display: flex; flex: 0 0 auto; align-items: center; gap: 4px; margin-left: 8px; }
 .wc-autocomplete__clear {
   display: inline-grid;

@@ -55,7 +55,7 @@
     -webkit-appearance: none;
     appearance: none;
     width: 100%;
-    border: 1px solid var(--wc-field-border, #707070);
+    border: 0;
     border-radius: 8px;
     background: var(--wc-field-bg, #e0e0e0);
     color: var(--wc-text-primary, #1a1a1a);
@@ -69,11 +69,13 @@
   .wc-select__field:hover:not(:disabled, :focus) { background: var(--wc-field-hover-bg, #dbdbdb); }
   .wc-select__field:focus {
     background: var(--wc-field-focus-bg, #d1d1d1);
-    outline: 2px solid var(--wc-field-focus-ring, #0b6bdc);
+    outline: 0;
   }
-  .wc-select--error .wc-select__field { border-color: var(--wc-danger, #ef4444); }
-  .wc-select--error .wc-select__field:focus { outline-color: var(--wc-danger, #ef4444); }
+  .wc-select__field:focus-visible { box-shadow: 0 0 0 4px color-mix(in srgb, var(--wc-field-focus-ring, #0b6bdc) 38%, transparent); }
+  .wc-select--error .wc-select__field { background: var(--wc-state-error-bg, #fee2e2); }
+  .wc-select--error .wc-select__field:focus-visible { box-shadow: 0 0 0 4px color-mix(in srgb, var(--wc-danger, #ef4444) 38%, transparent); }
   .wc-select__field:disabled { background: var(--wc-field-disabled-bg, #e0e0e0); color: var(--wc-text-disabled, #919191); cursor: not-allowed; }
+  @media (forced-colors: active) { .wc-select__field:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; box-shadow: none; } }
   .wc-select__arrow {
     position: absolute;
     right: 12px;

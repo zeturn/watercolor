@@ -30,23 +30,24 @@ export function Settings() {
 Custom containers can use `--wc-surface-1` through `--wc-surface-4`. For example,
 `class="wc-surface-2"` applies the second background to a plain HTML element.
 
-The standard filled form controls use `#E0E0E0` at rest, `#DBDBDB` on hover, and
-`#D1D1D1` on focus. A contrasting thin edge makes the field visible on every
-level, and the focus ring provides a separate keyboard cue. Outlined and standard
-variants keep their transparent resting fill. Disabled controls keep their
-disabled styling, and error controls use the danger indicator.
+Form controls are borderless across variants. The filled controls use `#E0E0E0`
+at rest, `#DBDBDB` on hover, and `#D1D1D1` on focus; outlined and standard
+variants may use a transparent resting fill, but never add a field border or
+underline. Keyboard focus stays visible with a soft focus halo. Error controls
+use the danger fill, and disabled controls keep their disabled styling.
 
 Dark mode uses its own ramp, with progressively lighter fills as surfaces nest.
-In forced colors mode the operating system provides the field and outline colors.
+In forced colors mode, use the system field colors and a visible system focus
+indicator.
 
 ## Theme v2 overrides
 
 Use the per-mode keys `surface1`, `surface2`, `surface3`, and `surface4` for
 cards. `surfaceSubtle` still serves as the level 1 fallback when supplied by an
 existing theme. Use `fieldBackground`, `fieldHover`, `fieldFocus`,
-`fieldDisabled`, `fieldBorder`, and `fieldPlaceholder` to customize controls
-independently. `focusRing` continues to override the focus outline.
+`fieldDisabled`, and `fieldPlaceholder` to customize controls independently.
+`focusRing` overrides the focus halo. `fieldBorder` remains accepted for theme
+compatibility, but Watercolor form controls no longer render it.
 
-If you override the colors, keep field boundaries distinguishable from the
-adjacent card and test placeholder text in all field states.
-[W3C guidance on non-text contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html)
+Keep labels and placeholder text readable against the field fill, and preserve
+a visible keyboard focus indicator. See [WCAG 2.2 focus visible guidance](https://www.w3.org/WAI/WCAG22/Understanding/focus-visible).

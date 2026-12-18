@@ -140,6 +140,99 @@ describe('interaction primitives', () => {
     expect(floating.style.position).toBe('fixed')
   })
 
+  it('keeps a select popup aligned to its trigger and sizes it to the open viewport space', () => {
+    const anchor = document.createElement('button')
+    const floating = document.createElement('div')
+    document.body.append(anchor, floating)
+    const anchorRect = {
+      top: 700,
+      bottom: 720,
+      left: 20,
+      right: 220,
+      width: 200,
+      height: 20,
+      x: 20,
+      y: 700,
+      toJSON: () => ({}),
+    }
+    vi.spyOn(anchor, 'getBoundingClientRect').mockReturnValue(anchorRect as DOMRect)
+    vi.spyOn(floating, 'getBoundingClientRect').mockImplementation(() => {
+      const height = Number.parseFloat(floating.style.maxHeight) || 600
+      const width = Number.parseFloat(floating.style.width) || 320
+      return {
+        top: 0,
+        bottom: height,
+        left: 0,
+        right: width,
+        width,
+        height,
+        x: 0,
+        y: 0,
+        toJSON: () => ({}),
+      } as DOMRect
+    })
+
+    const position = applyFloatingPosition(anchor, floating, {
+      placement: 'bottom-start',
+      offset: 6,
+      boundaryPadding: 8,
+      matchWidth: true,
+      maxHeight: 240,
+    })
+
+    expect(position.placement).toBe('top-start')
+    expect(floating.style.position).toBe('fixed')
+    expect(floating.style.width).toBe('200px')
+    expect(floating.style.maxHeight).toBe('240px')
+    expect(position.left).toBe(anchorRect.left)
+    expect(position.top + 240).toBeLessThanOrEqual(anchorRect.top - 6)
+  })
+
+  it('chooses the side with more room and prevents a tall popup from crossing viewport edges', () => {
+    const anchor = document.createElement('button')
+    const floating = document.createElement('div')
+    document.body.append(anchor, floating)
+    const anchorRect = {
+      top: 350,
+      bottom: 370,
+      left: 80,
+      right: 200,
+      width: 120,
+      height: 20,
+      x: 80,
+      y: 350,
+      toJSON: () => ({}),
+    }
+    vi.spyOn(anchor, 'getBoundingClientRect').mockReturnValue(anchorRect as DOMRect)
+    vi.spyOn(floating, 'getBoundingClientRect').mockImplementation(() => {
+      const height = Number.parseFloat(floating.style.maxHeight) || 900
+      return {
+        top: 0,
+        bottom: height,
+        left: 0,
+        right: 120,
+        width: 120,
+        height,
+        x: 0,
+        y: 0,
+        toJSON: () => ({}),
+      } as DOMRect
+    })
+
+    const position = applyFloatingPosition(anchor, floating, {
+      placement: 'bottom-start',
+      offset: 6,
+      boundaryPadding: 8,
+      maxHeight: 500,
+    })
+    const actualHeight = Number.parseFloat(floating.style.maxHeight)
+
+    expect(position.placement).toBe('bottom-start')
+    expect(actualHeight).toBeLessThan(500)
+    expect(position.top).toBeGreaterThanOrEqual(anchorRect.bottom + 6)
+    expect(position.top + actualHeight).toBeLessThanOrEqual(window.innerHeight - 8)
+  })
+
   it('supports start and end aligned floating placements', () => {
     const anchor = document.createElement('button')
     const floating = document.createElement('div')

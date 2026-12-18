@@ -233,11 +233,11 @@
     align-items: center;
     gap: 8px;
     padding: 8px 12px;
-    border: 1px solid var(--wc-field-border, #707070);
+    border: 0;
     border-radius: 8px;
     background: var(--wc-field-bg, #e0e0e0);
     cursor: pointer;
-    transition: background-color 0.15s ease, border-color 0.15s ease;
+    transition: background-color 0.15s ease, box-shadow 0.15s ease;
   }
   .wc-datepicker-wrapper--outlined { background: transparent; }
   .wc-datepicker-wrapper--sm { padding: 5px 10px; }
@@ -248,8 +248,9 @@
   .wc-datepicker-wrapper--open,
   .wc-datepicker-wrapper:focus-within {
     background: var(--wc-field-focus-bg, #d1d1d1);
-    outline: 2px solid var(--wc-field-focus-ring, #0b6bdc);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--wc-field-focus-ring, #0b6bdc) 38%, transparent);
   }
+  @media (forced-colors: active) { .wc-datepicker-wrapper:focus-within { outline: 2px solid Highlight; outline-offset: 2px; box-shadow: none; } }
   .wc-datepicker-wrapper--disabled {
     background: var(--wc-field-disabled-bg, #e0e0e0);
     opacity: 0.5;

@@ -211,7 +211,7 @@
     padding: 4px 8px;
     font-size: 0.85rem;
     font-family: monospace;
-    border: 1px solid var(--wc-field-border, #707070);
+    border: 0;
     border-radius: 6px;
     background: var(--wc-field-bg, #e0e0e0);
     color: var(--wc-text-primary, #1a1a1a);
@@ -219,8 +219,10 @@
   .wc-color-picker__hex-input:hover:not(:disabled, :focus) { background: var(--wc-field-hover-bg, #dbdbdb); }
   .wc-color-picker__hex-input:focus {
     background: var(--wc-field-focus-bg, #d1d1d1);
-    outline: 2px solid var(--wc-field-focus-ring, #0b6bdc);
+    outline: 0;
   }
+  .wc-color-picker__hex-input:focus-visible { box-shadow: 0 0 0 4px color-mix(in srgb, var(--wc-field-focus-ring, #0b6bdc) 38%, transparent); }
+  @media (forced-colors: active) { .wc-color-picker__hex-input:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; } }
   .wc-color-picker__swatches {
     display: grid;
     grid-template-columns: repeat(6, 1fr);
