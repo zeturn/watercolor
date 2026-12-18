@@ -171,11 +171,18 @@ function contrastRatio(first, second) {
   return (high + 0.05) / (low + 0.05)
 }
 
-function grayscaleFailures({ surfaces, initial, hovered, focused, textField }, mode) {
+function grayscaleFailures({ surfaces, initial, hovered, focused, textField }, mode, focusedOutline) {
   const errors = []
   const deepest = surfaces[3]
   if (surfaces.length !== 4) return ['Expected four rendered card levels']
-  if (!focused.focused || focused.edgeWidth < 2) errors.push('Field focus ring is missing')
+  const focusedFieldClass = focusedOutline?.target?.split(/\s+/).includes('wc-input')
+    ? focusedOutline.candidates?.find((candidate) => candidate.target === focusedOutline.target)
+    : null
+  const hasVisibleFieldFocus = focusedFieldClass && (
+    (focusedFieldClass.outlineStyle !== 'none' && focusedFieldClass.outlineWidth !== '0px') ||
+    focusedFieldClass.boxShadow !== 'none'
+  )
+  if (!focused.focused || !hasVisibleFieldFocus) errors.push('Field focus ring is missing')
   if (initial.edgeWidth < 1 || contrastRatio(initial.edge, deepest) < 3) errors.push('Field boundary is too faint on the deepest card')
   if (mode === 'forced-colors') return errors
   const dark = mode.startsWith('dark')
@@ -388,7 +395,7 @@ try {
     if (item.storybookError) errors.push(`Storybook render error: ${item.storybookError}`)
     if (item.storyKind === 'reference' && (!item.primitiveCounts.page || !item.primitiveCounts.stack)) errors.push('missing Page or Stack composition')
     if (item.mode.includes('mobile') && item.splitColumns?.includes(' ')) errors.push(`Split did not collapse: ${item.splitColumns}`)
-    if (item.grayscale) errors.push(...grayscaleFailures(item.grayscale, item.mode))
+    if (item.grayscale) errors.push(...grayscaleFailures(item.grayscale, item.mode, item.focusedOutline))
     if (item.hover) {
       const transparentBefore = item.hover.before === 'transparent' || /rgba\([^)]*,\s*0\)$/.test(item.hover.before)
       if (!transparentBefore || item.hover.after === item.hover.before) errors.push(`hover surface failed: ${JSON.stringify(item.hover)}`)
