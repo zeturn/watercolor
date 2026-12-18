@@ -94,7 +94,16 @@ class Cdp {
 
 async function evaluate(cdp, expression) {
   const result = await cdp.send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true })
-  if (result.exceptionDetails) throw new Error(result.exceptionDetails.text)
+  if (result.exceptionDetails) {
+    const exception = result.exceptionDetails.exception
+    const details = [
+      result.exceptionDetails.text,
+      exception?.description,
+      result.exceptionDetails.url,
+      result.exceptionDetails.lineNumber != null ? `line ${result.exceptionDetails.lineNumber + 1}` : null,
+    ].filter(Boolean).join('\n')
+    throw new Error(details)
+  }
   return result.result.value
 }
 
@@ -178,7 +187,10 @@ try {
     const stories = [...referenceStories, ...defaultComponentStories(framework.framework)]
       .filter((story) => !storyFilter || story.id.includes(storyFilter))
     console.log(`Checking ${framework.framework} a11y stories (${stories.length})...`)
-    for (const story of stories) report.push(await scanStory({ ...framework, story, debugPort }))
+    for (const story of stories) {
+      console.log(`Scanning ${framework.framework}/${story.id}...`)
+      report.push(await scanStory({ ...framework, story, debugPort }))
+    }
   }
   fs.writeFileSync(path.join(outputDir, 'report.json'), `${JSON.stringify(report, null, 2)}\n`)
   const failures = report.flatMap((item) => item.violations.map((violation) => {
